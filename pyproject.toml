@@ -1,7 +1,7 @@
 [project]
 name = "normativa-financiera-rag"
 version = "0.1.0"
-description = "Add your description here"
+description = "RAG assistant that answers questions about financial consumer rights in Peru, citing the exact regulation, law or bank fee sheet behind each answer."
 readme = "README.md"
 authors = [
     { name = "Jean Paul", email = "103043691+XzTwin@users.noreply.github.com" }
