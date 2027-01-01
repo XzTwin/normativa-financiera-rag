@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from normativa-financiera-rag!")
+"""Asistente que responde sobre los derechos del usuario financiero en el Perú, con citas."""

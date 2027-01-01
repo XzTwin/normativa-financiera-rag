@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derechos del usuario financiero</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f4bb8'/><text x='16' y='23' font-family='Arial' font-size='19' font-weight='700' text-anchor='middle' fill='white'>§</text></svg>">
+<style>
+  /* Tres voces: el asistente en sans, la norma en serif y la calculadora en letra de voucher. */
+  :root {
+    color-scheme: light dark;
+    --fondo: #f2f4f7;
+    --papel: #ffffff;
+    --tinta: #16202c;
+    --suave: #566273;
+    --linea: #d5dbe3;
+    --lapicero: #1f4bb8;
+    --lapicero-claro: #e6ecfa;
+    --resaltador: #ffefa3;
+    --voucher: #fff8dc;
+    --voucher-tinta: #38300f;
+    --voucher-linea: #cdbf86;
+    --titulares: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
+    --texto: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --norma: Cambria, "Iowan Old Style", Georgia, serif;
+    --cuentas: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #11161d;
+      --papel: #1a212b;
+      --tinta: #e7ebf0;
+      --suave: #a0abba;
+      --linea: #313b48;
+      --lapicero: #9db8ff;
+      --lapicero-claro: #26334f;
+      --resaltador: #5a4d12;
+      --voucher: #2b2817;
+      --voucher-tinta: #f1e8c4;
+      --voucher-linea: #6b6238;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--fondo);
+    color: var(--tinta);
+    font: 1rem/1.6 var(--texto);
+  }
+  header, main, body > form { width: 100%; max-width: 68rem; margin-inline: auto; padding-inline: 1.25rem; }
+  :focus-visible { outline: 3px solid var(--lapicero); outline-offset: 2px; border-radius: 3px; }
+  a { color: var(--lapicero); }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-block: 1rem;
+  }
+  header strong { font: 600 1.05rem var(--titulares); }
+  #estado { color: var(--suave); font-size: .875rem; }
+
+  main { flex: 1; padding-block: 1rem 2rem; }
+  h1 {
+    margin: clamp(1rem, 7vh, 4rem) 0 .75rem;
+    max-width: 18ch;
+    font: 600 clamp(2rem, 6vw, 3.25rem)/1.08 var(--titulares);
+    text-wrap: balance;
+  }
+  #inicio { max-width: 44rem; }
+  #inicio > p { max-width: 54ch; margin: 0 0 1.5rem; color: var(--suave); }
+  #inicio h2 { margin: 2.25rem 0 .5rem; font: 600 .95rem var(--titulares); color: var(--suave); }
+  #ejemplos { margin: 0; padding: 0; list-style: none; }
+  #ejemplos li { border-top: 1px solid var(--linea); }
+  #ejemplos li:last-child { border-bottom: 1px solid var(--linea); }
+  #ejemplos button {
+    width: 100%;
+    padding: .75rem 0;
+    border: 0;
+    background: none;
+    color: var(--lapicero);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  #ejemplos button:hover { background: var(--lapicero-claro); }
+
+  .consulta { padding-block: 1.75rem; border-top: 1px solid var(--linea); }
+  .consulta:first-child { border-top: 0; padding-top: .5rem; }
+  .consulta h2 {
+    margin: 0 0 1rem;
+    max-width: 38ch;
+    font: 600 1.45rem/1.25 var(--titulares);
+    overflow-wrap: anywhere;
+  }
+  .cuerpo { display: grid; gap: 1.5rem 2.5rem; }
+  .respuesta { max-width: 65ch; overflow-wrap: anywhere; }
+  .respuesta > :first-child { margin-top: 0; }
+  .respuesta p, .respuesta ul, .respuesta ol { margin: 0 0 .85rem; }
+  .respuesta li { margin-bottom: .35rem; }
+  .aviso { padding: .6rem .8rem; background: var(--lapicero-claro); border-radius: 6px; }
+  .detalle { color: var(--suave); font-size: .8125rem; }
+  .espera { color: var(--suave); }
+  .espera::after { content: "..."; display: inline-block; overflow: hidden; vertical-align: bottom; animation: puntos 1.4s steps(4) infinite; }
+  @keyframes puntos { from { width: 0; } to { width: 1.3em; } }
+
+  .cita {
+    margin-inline: .12em;
+    padding: 0 .35em;
+    border: 0;
+    border-radius: 4px;
+    background: var(--lapicero-claro);
+    color: var(--lapicero);
+    font: 600 .8em/1.5 var(--texto);
+    cursor: pointer;
+  }
+  .cita:hover { background: var(--lapicero); color: var(--papel); }
+
+  .fuentes h3 { margin: 0 0 .6rem; font: 600 .95rem var(--titulares); color: var(--suave); }
+  .fuentes details {
+    margin-bottom: .6rem;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    background: var(--papel);
+  }
+  .fuentes details.marcada { animation: marcar 1.8s ease-out; }
+  @keyframes marcar { from { background: var(--resaltador); } }
+  .fuentes summary { padding: .65rem .8rem; cursor: pointer; font-size: .925rem; line-height: 1.4; }
+  .fuentes summary b { color: var(--lapicero); }
+  .fuentes summary small { display: block; color: var(--suave); }
+  .norma {
+    max-height: 22rem;
+    overflow-y: auto;
+    padding: 0 .9rem;
+    font: 1rem/1.55 var(--norma);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  .fuentes footer { padding: .6rem .9rem .8rem; font-size: .8125rem; color: var(--suave); }
+  .nota { display: block; margin-bottom: .35rem; color: var(--tinta); }
+
+  .voucher {
+    margin: 0 0 1.1rem;
+    padding: 1.1rem 1.1rem 1.3rem;
+    max-width: 27rem;
+    background: var(--voucher);
+    color: var(--voucher-tinta);
+    font: .84rem/1.6 var(--cuentas);
+    /* el borde picado del papel de voucher */
+    --p: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+    -webkit-mask: var(--p);
+    mask: var(--p);
+  }
+  .voucher table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .voucher caption { padding-bottom: .5rem; font-weight: 700; text-align: left; }
+  .voucher th { font-weight: 400; text-align: left; vertical-align: bottom; white-space: nowrap; }
+  .voucher td, .voucher thead th:not(:first-child) { text-align: right; }
+  .voucher thead th { padding-bottom: .3rem; }
+  .voucher tbody { border-block: 1px dashed var(--voucher-linea); }
+  .voucher tfoot { font-weight: 700; font-size: 1.12em; }
+  .voucher tfoot th { font-weight: 700; padding-top: .5rem; }
+  .voucher tfoot td { padding-top: .5rem; }
+  .voucher p { margin: .6rem 0 0; font-size: .78rem; line-height: 1.45; }
+
+  body > form { position: sticky; bottom: 0; padding-block: .75rem .9rem; background: var(--fondo); }
+  .campo {
+    display: flex;
+    gap: .5rem;
+    align-items: flex-end;
+    padding: .5rem;
+    border: 1.5px solid var(--suave);
+    border-radius: 10px;
+    background: var(--papel);
+  }
+  .campo:focus-within { border-color: var(--lapicero); box-shadow: 0 0 0 1px var(--lapicero); }
+  textarea {
+    flex: 1;
+    min-width: 0;
+    max-height: 9rem;
+    padding: .45rem .5rem;
+    border: 0;
+    outline: 0;
+    resize: none;
+    field-sizing: content;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+  textarea:focus-visible { outline: 0; }
+  textarea::placeholder { color: var(--suave); }
+  form button {
+    padding: .55rem 1.1rem;
+    border: 0;
+    border-radius: 7px;
+    background: var(--lapicero);
+    color: var(--papel);
+    font: 600 1rem var(--texto);
+    cursor: pointer;
+  }
+  form button:disabled { opacity: .5; cursor: default; }
+  form small { display: block; margin-top: .5rem; color: var(--suave); font-size: .8125rem; line-height: 1.4; }
+
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  @media (min-width: 60rem) {
+    .con-fuentes { grid-template-columns: minmax(0, 1fr) 23rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <strong>Derechos del usuario financiero</strong>
+  <span id="estado"></span>
+</header>
+
+<main>
+  <section id="inicio">
+    <h1>¿Qué duda tienes con tu banco?</h1>
+    <p>Pregunta por tu tarjeta, tu préstamo o tu cuenta. La respuesta sale de las leyes y los reglamentos de la SBS, y te muestra el artículo exacto.</p>
+    <form>
+      <label class="oculto" for="pregunta">Tu pregunta</label>
+      <div class="campo">
+        <textarea id="pregunta" rows="1" maxlength="1000" placeholder="Escribe tu pregunta" required></textarea>
+        <button>Preguntar</button>
+      </div>
+      <small>Es información general, no asesoría legal ni financiera. No escribas tu DNI, tus claves ni tu número de tarjeta. Tus preguntas no se guardan aquí.</small>
+    </form>
+    <h2>Preguntas para empezar</h2>
+    <ul id="ejemplos">
+      <li><button type="button">Si pago más que mi cuota, ¿me bajan los intereses?</button></li>
+      <li><button type="button">Debo S/ 3,000 en 24 cuotas de S/ 200. ¿Cuánto ahorro si pago S/ 500 al mes?</button></li>
+      <li><button type="button">¿Cuántos días tiene el banco para responder mi reclamo?</button></li>
+      <li><button type="button">¿Existe una tarjeta de crédito sin membresía?</button></li>
+    </ul>
+  </section>
+  <div id="consultas" aria-live="polite"></div>
+</main>
+
+<script>
+const formulario = document.querySelector("form");
+const campo = document.querySelector("#pregunta");
+const boton = formulario.querySelector("button");
+const consultas = document.querySelector("#consultas");
+const historial = []; // vive en esta pestaña y se borra al cerrarla
+
+// Todo entra como texto, nunca como HTML: así una respuesta no puede meter código en la página.
+function crear(etiqueta, atributos = {}, ...hijos) {
+  const nodo = Object.assign(document.createElement(etiqueta), atributos);
+  nodo.append(...hijos);
+  return nodo;
+}
+
+fetch("/api/estado").then((r) => r.json()).then((e) => {
+  const busqueda = e.modelo ? "" : ", sin modelo de IA conectado";
+  document.querySelector("#estado").textContent =
+    `${e.articulos} artículos de ${e.normas.length} normas${busqueda}`;
+}).catch(() => {});
+
+document.querySelector("#ejemplos").addEventListener("click", (evento) => {
+  const ejemplo = evento.target.closest("button");
+  if (ejemplo) preguntar(ejemplo.textContent);
+});
+
+campo.addEventListener("keydown", (evento) => {
+  if (evento.key === "Enter" && !evento.shiftKey && !evento.isComposing) {
+    evento.preventDefault();
+    formulario.requestSubmit();
+  }
+});
+
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const texto = campo.value.trim();
+  if (texto && !boton.disabled) {
+    campo.value = "";
+    preguntar(texto);
+  }
+});
+
+async function preguntar(texto) {
+  document.body.append(formulario);
+  document.querySelector("#inicio").hidden = true;
+  boton.disabled = true;
+  const cuerpo = crear("div", { className: "cuerpo" },
+    crear("p", { className: "espera", textContent: "Buscando en las normas" }));
+  const consulta = crear("article", { className: "consulta" },
+    crear("h2", { textContent: texto }), cuerpo);
+  consultas.append(consulta);
+  consulta.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  try {
+    const respuesta = await fetch("/api/preguntar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pregunta: texto, historial: historial.slice(-4) }),
+    });
+    if (!respuesta.ok) throw new Error(respuesta.status);
+    const datos = await respuesta.json();
+    mostrar(cuerpo, datos);
+    consulta.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (datos.modo !== "busqueda") historial.push({ pregunta: texto, respuesta: datos.texto });
+  } catch {
+    cuerpo.replaceChildren(crear("p", {
+      className: "aviso",
+      textContent: "No pude conectarme con el asistente. Revisa que siga abierto en la terminal y vuelve a preguntar.",
+    }));
+  } finally {
+    boton.disabled = false;
+    campo.focus({ preventScroll: true });
+  }
+}
+
+function mostrar(cuerpo, datos) {
+  const fuentes = crear("aside", { className: "fuentes" }, ...datos.fuentes.map(tarjeta));
+  const respuesta = crear("div", { className: "respuesta" });
+  if (datos.aviso) respuesta.append(crear("p", { className: "aviso", textContent: datos.aviso }));
+  respuesta.append(...parrafos(datos.texto, fuentes), ...datos.calculos.map(voucher));
+  if (datos.modo === "respuesta" && !datos.fuentes.length && datos.calculos.length === 0) {
+    respuesta.append(crear("p", { className: "detalle", textContent: "Esta respuesta no cita ninguna norma." }));
+  }
+  if (datos.tokens) {
+    respuesta.append(crear("p", {
+      className: "detalle",
+      textContent: `${datos.segundos.toFixed(1)} segundos, ${datos.tokens.toLocaleString("es-PE")} tokens`,
+    }));
+  }
+  cuerpo.replaceChildren(respuesta);
+  if (datos.fuentes.length) {
+    fuentes.prepend(crear("h3", { textContent: "Lo que dice la norma" }));
+    cuerpo.classList.add("con-fuentes");
+    cuerpo.append(fuentes);
+  }
+}
+
+// El modelo escribe con un Markdown mínimo: párrafos, listas, **negritas** y citas [1].
+function parrafos(texto, fuentes) {
+  const nodos = [];
+  for (const linea of texto.split("\n").map((l) => l.trim()).filter(Boolean)) {
+    const item = linea.match(/^(?:([-*•])|\d+[.)])\s+(.*)$/);
+    if (!item) {
+      nodos.push(crear("p", {}, ...enLinea(linea.replace(/^#+\s*/, ""), fuentes)));
+      continue;
+    }
+    const lista = item[1] ? "UL" : "OL";
+    if (nodos.at(-1)?.tagName !== lista) nodos.push(crear(lista));
+    nodos.at(-1).append(crear("li", {}, ...enLinea(item[2], fuentes)));
+  }
+  return nodos;
+}
+
+function enLinea(texto, fuentes) {
+  return texto.split(/(\*\*[^*]+\*\*|\[\d+\])/).filter(Boolean).map((parte) => {
+    if (parte.startsWith("**") && parte.length > 4) return crear("strong", { textContent: parte.slice(2, -2) });
+    const cita = parte.match(/^\[(\d+)\]$/);
+    if (!cita) return parte;
+    const enlace = crear("button", { type: "button", className: "cita", textContent: cita[1] });
+    enlace.setAttribute("aria-label", `Ver el artículo ${cita[1]}`);
+    enlace.addEventListener("click", () => abrir(fuentes.querySelectorAll("details")[cita[1] - 1]));
+    return enlace;
+  });
+}
+
+function abrir(detalle) {
+  detalle.open = true;
+  detalle.classList.remove("marcada");
+  void detalle.offsetWidth; // reinicia la animación si se hace clic dos veces
+  detalle.classList.add("marcada");
+  detalle.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function externo(href, textContent) {
+  return crear("a", { href, target: "_blank", rel: "noopener", textContent });
+}
+
+function tarjeta(fuente) {
+  const pie = crear("footer", {});
+  for (const linea of fuente.nota.split("\n").filter(Boolean)) {
+    const [, aviso, enlace] = linea.match(/^(.*?)\s*(https:\S+)?$/);
+    const nota = crear("span", { className: "nota" }, `${aviso} `);
+    if (enlace) nota.append(externo(enlace, "Ver la resolución"));
+    pie.append(nota);
+  }
+  pie.append(`${fuente.actualizado}. `, externo(fuente.url, "Ver el documento oficial"));
+  return crear("details", {},
+    crear("summary", {},
+      crear("b", { textContent: `${fuente.numero}. ` }), fuente.titulo,
+      crear("small", { textContent: fuente.norma })),
+    crear("div", { className: "norma", tabIndex: 0, textContent: fuente.texto }),
+    pie);
+}
+
+function voucher({ datos, resultado: r }) {
+  const plata = (n) => `${r.moneda} ${n.toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const mes = (texto) => texto.replace(/^(...)\S* de /, "$1. "); // "agosto de 2027" pasa a "ago. 2027"
+  const fila = (nombre, ...valores) => crear("tr", {},
+    crear("th", { scope: "row", textContent: nombre }),
+    ...valores.map((v) => crear("td", { textContent: v })));
+  const normal = r.plan_normal;
+  const nuevo = r.plan_pagando_mas;
+  const extra = datos.pago_unico;
+  const cuerpo = [
+    fila("Pago al mes", plata(r.cuota), plata(datos.pago_mensual || r.cuota)),
+    ...(extra ? [fila(`Extra, mes ${datos.mes_pago_unico || 1}`, "", plata(extra))] : []),
+    fila("Meses", normal.meses, nuevo.meses),
+    fila("Último pago", mes(normal.ultimo_pago), mes(nuevo.ultimo_pago)),
+    fila("Intereses", plata(normal.intereses), plata(nuevo.intereses)),
+  ];
+  const total = fila("Te ahorras", plata(r.ahorro_intereses));
+  total.lastChild.colSpan = 2;
+  const otra = r.si_prefieres_bajar_la_cuota;
+  return crear("div", { className: "voucher" },
+    crear("table", {},
+      crear("caption", { textContent: `Debes ${plata(datos.monto)}` }),
+      crear("thead", {}, crear("tr", {},
+        crear("td"),
+        crear("th", { scope: "col", textContent: "Tu cuota" }),
+        crear("th", { scope: "col", textContent: "Pagando más" }))),
+      crear("tbody", {}, ...cuerpo),
+      crear("tfoot", {}, total)),
+    ...(r.aviso ? [crear("p", { textContent: `Ojo: ${r.aviso}` })] : []),
+    ...(otra ? [crear("p", { textContent: `Si prefieres bajar la cuota y no el plazo: ${plata(otra.cuota_nueva)} al mes, y te ahorras ${plata(otra.ahorro_intereses)}.` })] : []),
+    crear("p", { textContent: "Cálculo aproximado: no incluye seguros ni comisiones. Pide al banco el cronograma nuevo." }));
+}
+</script>
+</body>
+</html>

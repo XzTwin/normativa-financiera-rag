@@ -1,0 +1,327 @@
+# Lo que cambió después del último texto ordenado, o que ese texto se olvidó de incluir.
+#
+# Cada cambio es la copia literal de una norma publicada en El Peruano. Puede traer:
+#
+# texto            el artículo completo, cuando la resolución lo reemplaza entero
+# antes, despues   el pedazo exacto que cambia y cómo queda
+# agregar          lo que se suma al final del artículo
+# como             el artículo del que copia la norma y el enlace, cuando es uno nuevo
+# nota             un aviso para quien lea el artículo, si no basta con el de la resolución
+
+[resoluciones.02286-2024]
+enlace = "https://busquedas.elperuano.pe/dispositivo/NL/2301327-1"
+nota = "Incluye lo que cambió la Res. SBS 02286-2024."
+
+[resoluciones.01689-2025]
+enlace = "https://busquedas.elperuano.pe/dispositivo/NL/2397480-1"
+nota = "Incluye lo que cambió la Res. SBS 01689-2025."
+
+[resoluciones.03289-2025]
+enlace = "https://busquedas.elperuano.pe/dispositivo/NL/2440050-1"
+nota = "Incluye lo que cambió la Res. SBS 03289-2025."
+
+[resoluciones.04320-2025]
+enlace = "https://busquedas.elperuano.pe/dispositivo/NL/2465965-1"
+nota = "Incluye lo que cambió la Res. SBS 04320-2025."
+
+[resoluciones.01741-2026]
+enlace = "https://busquedas.elperuano.pe/dispositivo/NL/2530621-1"
+nota = "Incluye lo que cambió la Res. SBS 01741-2026."
+
+[resoluciones.02742-2026]
+enlace = "https://busquedas.elperuano.pe/dispositivo/NL/2575394-1"
+nota = "Incluye lo que cambió la Res. SBS 02742-2026. Las empresas tienen hasta mediados de mayo de 2027 para adecuarse."
+
+[resoluciones.32327]
+enlace = "https://busquedas.elperuano.pe/dispositivo/NL/2398238-1"
+nota = "Lo agregó la Ley 32327 y rige desde agosto de 2025."
+
+# ---- Tarjetas: segundo factor de autenticación y responsabilidad del banco (2024) ----
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-2"
+antes = "9. Factor de autenticación: conforme a la definición señalada en la Circular G-140-2009, referida a la gestión de la seguridad de la información."
+despues = "9. Factor de autenticación: conforme a la definición señalada en el literal j) del artículo 2 del Reglamento para la Gestión de la Seguridad de la Información y la Ciberseguridad."
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-2"
+antes = "14. Reglamento de Transparencia: Reglamento de Transparencia de Información y Contratación con Usuarios del Sistema Financiero, aprobado por la Resolución SBS N° 8181-2012 y sus normas modificatorias."
+despues = "14. Reglamento de Gestión de Conducta de Mercado: Reglamento de Gestión de Conducta de Mercado del Sistema Financiero, aprobado por la Resolución SBS N° 3274-2017 y sus normas modificatorias."
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-2"
+agregar = '''
+23. Operaciones con tarjeta presente: Operaciones en las que el instrumento de pago interactúa con el dispositivo de captura de información.
+24. Operaciones con tarjeta no presente: Operaciones en las que el instrumento de pago no interactúa con el dispositivo de captura de información.
+25. Reglamento de Ciberseguridad: Reglamento para la Gestión de la Seguridad de la Información y la Ciberseguridad, aprobado por la Resolución SBS N° 504-2021 y sus normas modificatorias.'''
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-5"
+antes = "conforme lo dispone el artículo 30° del Reglamento de Transparencia, cuando corresponda."
+despues = "conforme lo dispone el Reglamento de Gestión de Conducta de Mercado, cuando corresponda."
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-6"
+texto = '''
+Las tarjetas de crédito con soporte físico o digital se expiden con carácter de intransferible y deben incluir como mínimo la siguiente información:
+1. Denominación social de la empresa que emite la tarjeta de crédito.
+2. Nombre comercial que la empresa asigne al producto.
+3. Identificación del sistema de tarjeta de crédito (marca) al que pertenece, de ser el caso.
+El plazo de vigencia de las tarjetas de crédito no puede exceder de cinco (5) años, pudiéndose acordar plazos de vencimiento menores.'''
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-8"
+antes = "conforme a lo dispuesto en el artículo 7 del Reglamento de Tarjetas de Crédito y Débito."
+despues = "conforme a lo dispuesto en el artículo 7° del presente Reglamento. Los servicios adicionales de la tarjeta adicional, a excepción del sobregiro, deben poder ser habilitados o deshabilitados por el titular de manera independiente de los servicios adicionales de la tarjeta principal."
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-9"
+titulo = "Artículo 9. Cargos asociados a tarjetas de crédito"
+texto = "Las empresas cargarán el importe de los bienes, servicios y obligaciones que el usuario de tarjeta de crédito adquiera o pague, asi como de los servicios descritos en el artículo 7° del Reglamento, conforme a la legislación vigente sobre la materia, al contrato suscrito entre las partes y a la autorización del usuario de la tarjeta de crédito."
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-12"
+texto = '''
+Las tarjetas de débito con soporte físico o digital se expiden con carácter de intransferible y deben incluir como mínimo la siguiente información:
+1. Denominación social de la empresa que emite la tarjeta de débito.
+2. Nombre comercial que la empresa asigne al producto.
+3. Identificación del sistema de tarjeta de débito (marca) al que pertenece, de ser el caso.
+El plazo de vigencia de las tarjetas de débito no puede exceder de cinco (5) años, pudiéndose acordar plazos de vencimiento menores.'''
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-14"
+titulo = "Artículo 14. Cargos asociados a tarjetas de débito"
+texto = "Las empresas cargarán en la cuenta de depósitos del usuario el importe de los bienes, servicios y obligaciones que este adquiera o pague, así como de los servicios descritos en el artículo 13° del Reglamento, conforme a la legislación vigente sobre la materia, al contrato suscrito entre las partes y a la autorización del usuario de la tarjeta de débito."
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-15"
+antes = "1. Reglas de seguridad definidas en el chip de las tarjetas, que deben ser utilizadas para verificar la autenticidad de la tarjeta, validar la identidad del usuario mediante el uso de una clave o firma u otros mecanismos de autenticación."
+despues = "1. Reglas de seguridad definidas en el chip de las tarjetas con soporte físico, que deben ser utilizadas para verificar la autenticidad de la tarjeta y validar la identidad del usuario conforme a los requerimientos mínimos señalados en el artículo 16° del presente Reglamento."
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-16"
+agregar = '''
+7. El proceso de autenticación del usuario para efectuar operaciones con tarjetas debe realizarse según lo establecido en el artículo 19 del Reglamento de Ciberseguridad, mediante factores categorizados en el literal j) del artículo 2 del dicho reglamento, y siguiendo las recomendaciones técnicas de los estándares EMV emitidos por EMVCo, según el tipo de operación del que se trate:
+7.1 Para operaciones con tarjeta presente se requieren dos factores, donde el primero es el chip de la tarjeta o su representación digital. El segundo factor puede ser una clave secreta (PIN) u otro que establezca la Superintendencia.
+7.2 Para operaciones con tarjeta no presente se requieren dos factores, donde el primero son los datos contenidos en la representación física o digital de la tarjeta. El segundo factor puede ser un código de verificación dinámico de la tarjeta u otro factor verificable en línea requerido al usuario en el marco del estándar EMV 3DS, salvo los casos de exención previstos en el artículo 20 del Reglamento de Ciberseguridad.
+7.3 Para operaciones con billeteras móviles de terceros basadas en tokenización de tarjetas, la afiliación de la tarjeta para el uso de este servicio conforme al numeral 7.2 y las operaciones subsiguientes que se realicen deben ser autenticadas mediante la tokenización de la tarjeta y un segundo factor de distinta naturaleza.
+7.4 El control requerido en el literal b) del artículo 19 el Reglamento de Ciberseguridad, ante ataques de hombre en el medio, es satisfecho mediante la adopción de los estándares EMV 3DS y EMV Tokenization para los numerales 7.2 y 7.3 del presente artículo, según corresponda.
+7.5 Para operaciones en que no se valide el segundo factor por limitaciones fuera de su control, la empresa debe establecer reglas de aceptación o rechazo, en función al nivel de riesgo de fraude, según el sistema de monitoreo de transacciones descrito en el artículo 17° del presente reglamento. Dichas limitaciones pueden estar asociadas al terminal de atención, las prácticas del comercio o la tecnología utilizada por el usuario.'''
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-18"
+agregar = "La empresa debe poner a disposición de plataformas de terceros mecanismos para reemplazar los datos de la tarjeta por un identificador único generado mediante técnicas criptográficas (tokenización)."
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-23"
+antes = "no cumpla con los requerimientos mínimos de seguridad establecidos en la normativa vigente."
+despues = '''
+no cumpla con los requerimientos mínimos de seguridad establecidos en la normativa vigente.
+10. Operaciones realizadas sin el empleo de un segundo factor de autenticación, a que hace referencia el párrafo 7.5 del numeral 7 del artículo 16 del presente reglamento.'''
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "tarjetas-disposicion-final-primera"
+titulo = "Primera Disposición Final. Reglamento de Gestión de Conducta de Mercado"
+texto = "Resultan aplicables las disposiciones reguladas en el Reglamento de Gestión de Conducta de Mercado."
+
+[[cambio]]
+resolucion = "03289-2025"
+articulo = "tarjetas-17"
+titulo = "Artículo 17. Medidas de seguridad respecto al monitoreo de las operaciones"
+texto = '''
+17.1 Las empresas deben adoptar, como mínimo, las siguientes medidas de seguridad con respecto al monitoreo de las operaciones con tarjetas que realizan los usuarios:
+1. Contar con sistemas de monitoreo de operaciones, distintos a los mecanismos de autenticación de operaciones establecidos en el numeral 7 del artículo 16° del Reglamento, que tengan como objetivo detectar aquellas operaciones que no corresponden al comportamiento habitual de consumo del usuario.
+2. Implementar procedimientos para gestionar las alertas generadas por el sistema de monitoreo de operaciones, que incluyan el alcance de este sistema, el tipo de información considerada como patrones de fraude, los supuestos que determinan cuándo una operación es atípica, la aplicación de límites de monto según operación, métodos de autenticación adicionales para operaciones de alto riesgo, entre otros.
+3. Identificar patrones de fraude, mediante el análisis sistemático de la información histórica de las operaciones, los que deberán incorporarse al sistema de monitoreo de operaciones.
+4. Establecer límites y controles en los diversos canales de atención, que permitan mitigar el riesgo de pérdidas por fraude.
+17.2 Las medidas de seguridad que dispongan las empresas como resultado del monitoreo de las operaciones son parte de su gestión de riesgos. El monitoreo no forma parte del proceso de autenticación de operaciones, ni determina por sí solo la validez de una operación. La responsabilidad de las empresas del sistema financiero sobre las operaciones realizadas por los usuarios se determina de acuerdo con lo dispuesto en el artículo 23° del Reglamento.'''
+
+# ---- Reclamos ----
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "reclamos-14"
+antes = "a través de sus canales electrónicos o digitales, y en todos sus establecimientos"
+despues = "a través de sus canales digitales, y en todos sus establecimientos"
+
+[[cambio]]
+resolucion = "02286-2024"
+articulo = "reclamos-14"
+antes = "pudiendo ser difundida a través de sus canales presenciales, electrónicos o digitales."
+despues = "pudiendo ser difundida a través cualquiera de sus canales de atención."
+
+[[cambio]]
+resolucion = "04320-2025"
+articulo = "reclamos-8"
+antes = "b) vía telefónica; c) página web. Adicionalmente, las empresas pueden implementar canales digitales, tales como correo electrónico, aplicación de dispositivos móviles, aplicaciones de mensajería, entre otros similares. En el caso de los requerimientos"
+despues = "b) vía telefónica; y c) sus canales digitales, como página web, enlaces en aplicaciones de dispositivos móviles, en aplicaciones de mensajería, entre otros similares, en caso cuenten con estos. En el caso de los requerimientos"
+
+# ---- Conducta de mercado ----
+
+[[cambio]]
+resolucion = "01689-2025"
+articulo = "conducta-22"
+texto = '''
+22.1 Las empresas deben brindar a los usuarios toda la información pertinente que estos soliciten de manera previa a la celebración de cualquier contrato y durante el período que toma a este y a la empresa celebrarlo. El otorgamiento de la información antes indicada involucra la entrega y/o puesta a disposición del formulario contractual y de simulaciones que hagan referencia al costo del producto bajo el sistema de cuotas ofertado, según corresponda, conforme al Capítulo III del presente Título.
+22.2 En caso de denegatoria de una solicitud crediticia, y a pedido del usuario, las empresas están obligadas a informar de manera expresa, dentro de los siete (7) días hábiles de presentado el pedido y a través de los canales que previamente han puesto en conocimiento del usuario, los aspectos que no permitieron una calificación positiva de la solicitud crediticia.
+22.3 Cuando la denegatoria se encuentre vinculada a la aplicación de normas prudenciales a las que se refiere el artículo 41, la empresa deberá indicar ello en su comunicación.'''
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "conducta-3"
+antes = "iii) el cumplimiento de las condiciones pactadas; y, iv) requerimientos a los usuarios, consistentes con la naturaleza de los productos y servicios ofrecidos y contratados."
+despues = "iii) el cumplimiento de las condiciones pactadas; iv) requerimientos a los usuarios, consistentes con la naturaleza de los productos y servicios ofrecidos y contratados; y v) que los canales puestos a disposición deban ser accesibles y de fácil uso para los usuarios, así como deben contar con una opción de contacto humano o atención personal, cuando corresponda, conforme a lo dispuesto por la Ley N° 31601."
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "conducta-41-b"
+como = "conducta-41-a"
+titulo = "Artículo 41-B. Constancia de regularización de deuda"
+texto = "Una vez regularizado el pago de una deuda pendiente que haya caído en mora, y siempre que el usuario quede al día en su obligación, a su solicitud, las empresas deben emitir y/o poner a su disposición en un plazo no mayor a siete (7) días hábiles, contados a partir de la fecha de dicha solicitud, la constancia que acredite el pago y regularización de la deuda, sin ningún costo."
+
+[[cambio]]
+resolucion = "02742-2026"
+articulo = "conducta-16"
+antes = "1. Las comisiones son cargos por servicios adicionales y/o complementarios a las operaciones contratadas por los usuarios, que hayan sido previamente acordados y efectivamente prestados por las empresas."
+despues = "1. Las comisiones son cargos por servicios adicionales y/o complementarios a las operaciones contratadas por los usuarios, que hayan sido previamente acordados y efectivamente prestados por las empresas según lo pactado."
+
+[[cambio]]
+resolucion = "02742-2026"
+articulo = "conducta-17"
+antes = "e) La existencia de un canal libre de costo para efectuar disposiciones de efectivo."
+despues = "e) La existencia de un canal libre de costo para efectuar disposiciones de efectivo, independientemente del canal de contratación."
+
+[[cambio]]
+resolucion = "02742-2026"
+articulo = "conducta-17"
+agregar = "17.4 Las empresas pueden implementar planes de servicios sujetos a comisión, conformados por servicios financieros y no financieros, según lo establecido en el Anexo Nº 1 del Reglamento de Comisiones y Gastos del Sistema Financiero; debiendo ofrecer a los usuarios una opción libre de costo e informar de manera previa a la contratación de cualquier plan de servicios sobre la existencia de dicha opción, así como conservar el sustento del cumplimiento de esta obligación."
+
+[[cambio]]
+resolucion = "02742-2026"
+articulo = "conducta-19"
+antes = "Esta información debe ser comunicada y difundida de manera clara y comprensible."
+despues = '''
+Esta información debe ser comunicada y difundida de manera clara y comprensible.
+Tratándose de planes de servicios, se deberá presentar la relación de servicios financieros incluidos en el plan, conforme a los conceptos establecidos en el Reglamento de Comisiones y Gastos del Sistema Financiero, según resulte aplicable. Asimismo, se debe precisar los límites y/o condiciones aplicables a dichos servicios, en caso corresponda.'''
+
+# ---- Comisiones y gastos ----
+
+[[cambio]]
+resolucion = "04320-2025"
+articulo = "comisiones-2"
+antes = "3. Días: días calendario."
+despues = "3. Días: días hábiles"
+
+[[cambio]]
+resolucion = "02742-2026"
+articulo = "comisiones-4"
+agregar = '''
+4.5. La aprobación de comisiones por planes de servicios comprende a cada una de las comisiones y/o gastos incluidos en el plan, correspondientes a las categorías, denominaciones y descripciones previstas en los Anexos Nº 1 y Nº 2 del Reglamento.
+Cualquier modificación de los servicios financieros de un plan requiere aprobación previa de la Superintendencia, de acuerdo con los formatos de informes puestos a disposición de las empresas y con el procedimiento aplicable previsto en el presente Reglamento y en los Oficios Múltiples emitidos, conforme corresponda.'''
+
+[[cambio]]
+resolucion = "02742-2026"
+articulo = "comisiones-anexo-1-a"
+antes = "- Membresía Anual: Cobros por servicios brindados por las marcas; así como la gestión de los programas de fidelidad, procesamiento anual por cuenta, seguros y beneficios adicionales de acuerdo con el tipo de tarjeta, los cuales pueden incluir la reposición de tarjeta y/o disposición de efectivo de emergencia en el extranjero, siempre que haya sido pactado con los usuarios."
+despues = "- Membresía anual: Cobro por la gestión de servicios financieros brindados por las marcas, tales como reposición de tarjeta y/o la disposición de efectivo de emergencia en el extranjero, por el procesamiento anual por cuenta; así como por la gestión de servicios no financieros vinculados a programas de fidelidad, beneficios, entre otros."
+
+[[cambio]]
+resolucion = "02742-2026"
+articulo = "comisiones-anexo-1-e"
+agregar = '''
+Plan de servicios
+- Plan de servicios: Cobro por la gestión de un plan que comprende servicios financieros y servicios no financieros que incluyen programas de fidelidad, suscripciones, entre otros. La comisión retribuye la gestión del plan en su conjunto. Los servicios incluidos en el plan no se encuentran sujetos al cobro de comisiones individuales mientras se mantengan dentro de los límites y/o condiciones establecidas para el plan.'''
+
+# ---- Ya publicado, pero todavía no rige ----
+# La Res. SBS 01741-2026 salió el 2 de julio de 2026 y casi toda entra en vigencia 360 días después.
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "conducta-19"
+nota = "Desde fines de junio de 2027, la empresa que reciba el pago de una deuda tendrá que informar antes de cobrarlo el concepto y el monto de la comisión, aunque el crédito sea de otra empresa."
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "conducta-20"
+nota = "Desde fines de junio de 2027 cambian las reglas sobre la información que dan el personal y la página web."
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "conducta-21"
+nota = "Desde fines de junio de 2027 este artículo se reemplaza por reglas para la página web, las aplicaciones y los cajeros automáticos."
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "conducta-29"
+nota = "Desde fines de junio de 2027, los pagos anticipados se podrán hacer, como mínimo, por los mismos canales propios de la empresa donde se pagan las cuotas."
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "conducta-41-a"
+nota = "Desde fines de junio de 2027 se precisa que la liberación de la garantía se entrega cuando esa garantía no respalda otras deudas."
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "conducta-43"
+nota = "Desde fines de junio de 2027, la simulación del crédito tendrá que separar el costo del seguro de desgravamen que ofrece la empresa."
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "conducta-49"
+nota = "Desde fines de junio de 2027 se suman reglas para contratar: casillas sin marcar de antemano, cada producto aceptado por separado y los pasos explicados antes de empezar."
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "conducta-anexo-3"
+nota = "Desde fines de junio de 2027 se suma a esta lista el cobro por pagar un crédito en los canales propios de la empresa que lo dio."
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "comisiones-anexo-1-a"
+nota = "Desde fines de junio de 2027 cambia la descripción de las comisiones por uso de canales y desaparece la de uso de módulo electrónico."
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "comisiones-anexo-1-b"
+nota = "Desde fines de junio de 2027 cambia la descripción de las comisiones por uso de canales y desaparece la de uso de módulo electrónico."
+
+[[cambio]]
+resolucion = "01741-2026"
+articulo = "comisiones-anexo-1-c"
+nota = "Desde fines de junio de 2027 cambia la descripción de las comisiones por uso de canales y desaparece la de uso de módulo electrónico."
+
+# ---- Ley 28587: cómo se corrige tu historial en la Central de Riesgos (2025) ----
+
+[[cambio]]
+resolucion = "32327"
+articulo = "servicios-13"
+como = "servicios-12"
+titulo = "Artículo 13. Regularización de la información crediticia del cliente o usuario en la Central de Riesgos"
+texto = '''
+13.1 Cuando un deudor constituido en mora regulariza su situación a través del pago de la deuda pendiente, quedando al día en sus obligaciones, la entidad financiera, a solicitud del deudor y en un plazo de siete días hábiles, contados a partir de la fecha de solicitud, emite y pone a su disposición una constancia de la regularización de la deuda. Asimismo, en el mismo plazo informa de dicho pago a la Superintendencia de Banca, Seguros y Administradoras Privadas de Fondos de Pensiones (SBS), para que sea registrado en la Central de Riesgos en el siguiente reporte.
+13.2. No obstante, en tanto se actualiza la información en la Central de Riesgos, y a solicitud del cliente, la SBS, a través de un canal habilitado por esta y en el plazo de siete días hábiles, contados a partir de la fecha de la solicitud, debe informar sobre dicha regularización a las empresas del sistema financiero y a las centrales privadas de información de riesgos.
+13.3. La constancia de regularización emitida por la entidad financiera, junto con el informe que envíe la SBS a las empresas del sistema financiero, complementa y actualiza la información registrada en la Central de Riesgos a efectos de la evaluación crediticia del cliente o usuario.'''
+
+[[cambio]]
+resolucion = "32327"
+articulo = "servicios-14"
+como = "servicios-12"
+titulo = "Artículo 14. Corrección de la información sobre consumos no reconocidos en la Central de Riesgos"
+texto = '''
+14.1. Cuando, tras una investigación por consumos no reconocidos, la entidad financiera compruebe la procedencia del reclamo por dichos consumos presentado por la persona afectada, debe informar dicha comprobación tanto a la referida persona como a la Superintendencia de Banca, Seguros y Administradoras Privadas de Fondos de Pensiones (SBS) en el plazo de siete días hábiles, contados a partir de la fecha de conclusión de la investigación, a efectos de que la información sea corregida en la Central de Riesgos en el siguiente reporte.
+14.2. No obstante, en tanto se corrige la información en la Central de Riesgos y a solicitud del cliente o usuario, la SBS, a través de un canal habilitado por esta y en el plazo de siete días hábiles, contados a partir de la fecha de la solicitud, debe informar de dicha corrección a las empresas del sistema financiero y a las centrales privadas de información de riesgos.
+14.3. El documento emitido por la entidad financiera, junto con el reporte enviado por la SBS a las empresas del sistema financiero, complementa y actualiza la información registrada en la Central de Riesgos a efectos de la adecuada evaluación crediticia del cliente.'''

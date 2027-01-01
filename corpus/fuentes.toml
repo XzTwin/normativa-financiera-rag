@@ -1,0 +1,63 @@
+# Los documentos oficiales de donde sale el corpus.
+#
+# letra     tamaño mínimo y máximo de la letra de la norma. Lo demás son notas al pie.
+# columnas  cuántas columnas tiene la página (El Peruano imprime las leyes en dos).
+# tramos    dónde empieza y dónde termina lo que interesa, sin los considerandos.
+# solo      si está, los únicos artículos que entran. El 90 incluye al 90-A.
+# omitir    artículos que no entran.
+# arreglos  errores del documento que confunden al separador.
+
+[[fuente]]
+id = "conducta"
+norma = "Reglamento de Gestión de Conducta de Mercado (Res. SBS 3274-2017)"
+url = "https://intranet2.sbs.gob.pe/dv_int_cn/1731/v13.0/Adjuntos/3274-2017.R.pdf"
+actualizado = "Texto de la SBS a marzo de 2025, con los cambios publicados hasta diciembre de 2026"
+letra = [10.5, 12.5]
+tramos = [["REGLAMENTO DE GESTION DE CONDUCTA", "Artículo Segundo.-"], ["ANEXO N° 1", ""]]
+omitir = "anexo-1 anexo-1-a anexo-2" # son fórmulas, y el PDF no las guarda como texto
+
+[[fuente]]
+id = "tarjetas"
+norma = "Reglamento de Tarjetas de Crédito y Débito (Res. SBS 6523-2013)"
+url = "https://intranet2.sbs.gob.pe/dv_int_cn/718/v11.0/Adjuntos/6523-2013.R.pdf"
+actualizado = "Texto de la SBS a octubre de 2023, con los cambios publicados hasta diciembre de 2026"
+letra = [10.5, 12.5]
+tramos = [["“REGLAMENTO DE TARJETAS", "Artículo Segundo.-"]]
+
+[[fuente]]
+id = "reclamos"
+norma = "Reglamento de Gestión de Reclamos y Requerimientos (Res. SBS 4036-2022)"
+url = "https://intranet2.sbs.gob.pe/dv_int_cn/2230/v7.0/Adjuntos/4036-2022.R.pdf"
+actualizado = "Texto de la SBS a enero de 2024, con los cambios publicados hasta diciembre de 2026"
+letra = [10.5, 12.5]
+tramos = [["“REGLAMENTO DE GESTIÓN DE RECLAMOS", "Artículo Segundo.-"]]
+arreglos = { "17. Absolución" = "Artículo 17. Absolución" }
+
+[[fuente]]
+id = "comisiones"
+norma = "Reglamento de Comisiones y Gastos (Res. SBS 3748-2021)"
+url = "https://intranet2.sbs.gob.pe/dv_int_cn/2138/v7.0/Adjuntos/3748-2021.R.pdf"
+actualizado = "Texto de la SBS a marzo de 2025, con los cambios publicados hasta diciembre de 2026"
+letra = [10.5, 12.5]
+tramos = [["“REGLAMENTO DE COMISIONES", "Artículo Segundo.-"]]
+
+[[fuente]]
+id = "servicios"
+norma = "Ley 28587, de protección al consumidor en servicios financieros"
+url = "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=18"
+actualizado = "Texto oficial de El Peruano a mayo de 2025, con los cambios publicados hasta diciembre de 2026"
+letra = [8.5, 9.5]
+columnas = 2
+tramos = [["Artículo 1.-", "(*) Artículo incorporado"]]
+
+[[fuente]]
+id = "consumidor"
+norma = "Código de Protección y Defensa del Consumidor (Ley 29571)"
+url = "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=17"
+actualizado = "Texto oficial de El Peruano, actualizado al 12 de febrero de 2026"
+letra = [8.5, 9.5]
+columnas = 2
+tramos = [["Artículo I.-", "DISPOSICIONES COMPLEMENTARIAS"]]
+# El Código también habla de salud, colegios, inmuebles y alimentos. Aquí entra lo que le sirve
+# al cliente de un banco.
+solo = "iv v 1-2 7 18-19 24 38-39 41-62 81-97 99-100 104-108 110 114-115 121 125 137-147 150-152"

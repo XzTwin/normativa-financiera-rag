@@ -1,0 +1,134 @@
+# Los anexos del Reglamento de Comisiones y Gastos son tablas, y un PDF no guarda qué texto va en
+# qué columna. Este texto sale de la versión en Word de la misma norma, con las notas al pie
+# puestas entre paréntesis en el lugar donde se llaman:
+# https://intranet2.sbs.gob.pe/dv_int_cn/2138/v7.0/Adjuntos/3748-2021.R.doc
+
+[[tabla]]
+articulo = "comisiones-anexo-1-a"
+como = "comisiones-4"
+titulo = "Anexo 1, literal a. Conceptos de comisiones: tarjeta de crédito"
+seccion = "Anexos"
+texto = '''
+Membresía
+- Membresía Anual: Cobros por servicios brindados por las marcas; así como la gestión de los programas de fidelidad, procesamiento anual por cuenta, seguros y beneficios adicionales de acuerdo con el tipo de tarjeta, los cuales pueden incluir la reposición de tarjeta y/o disposición de efectivo de emergencia en el extranjero, siempre que haya sido pactado con los usuarios.
+Servicios asociados a la tarjeta de crédito
+- Envío físico de estado de cuenta: Cobro por el servicio de distribución, a solicitud del cliente, de su estado de cuenta en forma física, a la dirección señalada. Comprende los costos de impresión, ensobrado, distribución y reparto.
+- Conversión de Moneda: Cobro por el servicio de autorización de la operación cuando la transacción se realice en una moneda distinta a la moneda nacional o al dólar americano, que son las monedas inherentes al producto.
+Uso de canales
+- Uso de canales complementarios: Cobro por la utilización de canales complementarios (cajero automático y cajero corresponsal), para realizar retiros, consultas y/o movimientos, entre otras operaciones. Comprende las gestiones operativas asociadas al servicio.
+- Operación en ventanilla: Cobro por la realización de retiros (siempre que exista un canal libre de costo), consultas de saldos y/o movimientos, entre otras operaciones, en ventanilla de la entidad. Comprende las gestiones operativas asociadas al servicio.
+- Uso de módulo electrónico: Cobro por el uso de los módulos electrónicos de la entidad para realizar consultas, siempre que exista otro canal libre de costo.
+Modificación de condiciones
+- Fecha de pago: Cobro por la modificación de fecha de pago en el sistema de la entidad, a solicitud del cliente.
+- Sistema de pago: Cobro por la modificación del sistema de pago, a solicitud del cliente, de revolvencia a cuotas o viceversa.
+- Reprogramación: Cobro por la modificación de la programación de cuotas (cuando corresponda), a solicitud del cliente, que no obedece a dificultades en su capacidad de pago y/o a la aplicación de disposiciones de carácter prudencial que emita la Superintendencia.
+Entrega de tarjetas adicionales a solicitud
+- Reposición de tarjeta de crédito: Cobro por la emisión de duplicado, reposición o reimpresión de la tarjeta de crédito por robo, sustracción, pérdida o deterioro.
+- Tarjeta de crédito adicional y/u opcional: Cobro por emisión, envío o puesta a disposición de tarjeta de crédito adicional y/o de un nuevo plástico personalizado, a solicitud del cliente.
+- Tarjetas de beneficios: Cobro por la utilización de servicios asociados a la tarjeta de beneficios o sus adicionales (tales como, “Priority Pass” o similares).'''
+
+[[tabla]]
+articulo = "comisiones-anexo-1-b"
+como = "comisiones-4"
+titulo = "Anexo 1, literal b. Conceptos de comisiones: créditos hipotecarios y de consumo"
+seccion = "Anexos"
+texto = '''
+Servicios asociados al crédito
+- Gestión de garantías no condicionadas al crédito: Cobro por la evaluación, constitución y administración de garantías en aquellos productos que no están condicionados a su constitución, como el estudio de títulos, formalización de garantías, revisión anual de garantías, entre otros.
+- Envío físico de estado de cuenta: Cobro por el envío de información, a solicitud del cliente y en forma física, relacionada a los pagos efectuados y aquellos que se encuentran pendientes, según el cronograma de pagos. Comprende los costos de impresión, ensobrado, distribución y reparto.
+- Descuento automático por planilla: Cobro, por el descuento automático de la cuota de pago del cliente en la planilla de su empleador, siempre que exista otro canal para efectuarlo libre de costo. Comprende las gestiones operativas realizadas por la entidad para contar con el monto de cuota y aplicarla efectivamente al crédito.
+- Descuento automático por adelanto de sueldo: Cobro por el descuento automático del monto solicitado como adelanto de sueldo de la cuenta del cliente, siempre que exista otro canal para efectuarlo libre de costo. Comprende las gestiones operativas realizadas por la entidad para contar con el monto de cuota y aplicarla efectivamente al crédito.
+- Modificación de condiciones: Cobro por realizar modificaciones al contrato suscrito con la empresa en atención a una solicitud del cliente, que no obedece a dificultades en su capacidad de pago y/o a la aplicación de disposiciones de carácter prudencial que emita la Superintendencia.
+- Evaluación de póliza de seguro endosada para el bien: Cobro por la evaluación de la póliza de seguro endosada asociada a operaciones crediticias, a fin de verificar el cumplimiento de los valores asegurados, coberturas, exclusiones y otras condiciones que se exigen, relacionados con el bien. Se excluyen los cargos por evaluación, administración y/o gestión de póliza endosada, en el caso del seguro de desgravamen.
+Uso de canales
+- Uso de canales complementarios: Cobro por la utilización de los canales complementarios (cajero automático y cajero corresponsal) para realizar consultas y/o movimientos, entre otras operaciones. Comprende las gestiones operativas asociadas al servicio.
+- Operación en ventanilla: Cobros por la realización de consultas de saldos y/o movimientos, entre otras operaciones, en ventanilla de la entidad. Comprende las gestiones operativas asociadas al servicio.
+- Uso de módulo electrónico: Cobro por la utilización de los módulos electrónicos para realizar consultas, siempre que exista otro canal de consulta libre de costo.'''
+
+[[tabla]]
+articulo = "comisiones-anexo-1-c"
+como = "comisiones-4"
+titulo = "Anexo 1, literal c. Conceptos de comisiones: cuenta de ahorro y corriente"
+seccion = "Anexos"
+texto = '''
+Operaciones en cuenta
+- Conversión de moneda: Cobro por el servicio de autorización de la operación cuando la transacción se realice en una moneda distinta a la moneda nacional o al dólar americano, que son las monedas inherentes al producto.
+- Operaciones en otra localidad: Cobro por realizar retiros, depósitos y/u otras operaciones en una localidad distinta a la localidad en la que se abrió la cuenta. No procede el cobro de la comisión interplaza por retiro de dinero en efectivo a través de un cajero automático del propio banco o en ventanillas de atención en una localidad distinta a la ciudad donde abrió la cuenta bancaria el usuario.
+Uso de canales
+- Uso de canales complementarios: Cobro por la utilización de los canales complementarios (cajero automático y cajero corresponsal) para realizar retiros (siempre que exista un canal libre de costo y/o un número de retiros mensuales sin costo, determinado por la empresa), consultas y/o movimientos, entre otras operaciones. Comprende las gestiones operativas asociadas al servicio.
+- Operación en ventanilla: Cobro por la realización de retiros (siempre que exista un canal libre de costo y/o un número de retiros mensuales sin costo, determinado por la empresa), depósitos, consultas de saldos y/o movimientos, entre otras operaciones. Comprende las gestiones operativas asociadas al servicio.
+- Uso de módulo electrónico: Cobro por la utilización de los módulos electrónicos para consultas, siempre que exista otro canal libre de costo.
+Servicios asociados a la cuenta
+- Mantenimiento de cuenta: Cobro por el servicio de mantenimiento de cuenta, que comprenden las gestiones de administración del monto de la misma, así como por las operaciones realizadas con cargo a sus fondos.
+- Envío físico de estado de cuenta: Cobro por el envío de información a solicitud del cliente y en forma física, que incluye el extracto de todos los movimientos producidos en sus depósitos durante el mes. Comprende los costos de impresión, ensobrado, distribución y reparto.
+- Envío de información adicional: Cobro por el envío de información relacionada a servicios adicionales a la cuenta, sin fines publicitarios, y previamente pactados entre las partes.
+Tarjetas de débito adicionales a solicitud
+- Reposición de tarjeta: Cobro por el duplicado, reposición o reimpresión de la tarjeta de débito por robo, sustracción, pérdida o deterioro.
+- Tarjeta de débito adicional y/u opcional: Cobro por la emisión, envío y/o puesta a disposición de tarjeta de débito adicional y/o de un nuevo plástico personalizado, a solicitud del cliente.'''
+
+[[tabla]]
+articulo = "comisiones-anexo-1-d"
+como = "comisiones-4"
+titulo = "Anexo 1, literal d. Conceptos de comisiones: depósitos a plazo fijo"
+seccion = "Anexos"
+texto = '''
+Uso de canales
+- Operación en ventanilla: Cobro por la realización de retiros siempre que exista un canal libre de costo, consultas de saldos y/o movimientos, entre otras operaciones, en ventanilla de la entidad. Comprende las gestiones operativas asociadas al servicio.
+Servicios asociados a la cuenta
+- Envío físico de estado de cuenta: Cobro por el envío de información a solicitud del cliente y en forma física, que incluye el extracto de todos los movimientos producidos en sus depósitos durante el mes. Comprende los costos de impresión, ensobrado, distribución y reparto.
+Tarjetas de débito adicionales a solicitud
+- Reposición de tarjeta: Cobro por el duplicado, reposición o reimpresión de la tarjeta de débito por robo, sustracción, pérdida o deterioro.
+- Tarjeta de débito adicional y/u opcional: Cobro por la emisión, envío y/o puesta a disposición de tarjeta de débito adicional y/o de un nuevo plástico personalizado, a solicitud del cliente.'''
+
+[[tabla]]
+articulo = "comisiones-anexo-1-e"
+como = "comisiones-4"
+titulo = "Anexo 1, literal e. Conceptos de comisiones: servicios transversales a todos los productos"
+seccion = "Anexos"
+texto = '''
+Servicios brindados a solicitud del cliente
+- Constancias: Cobro por la elaboración y entrega de constancias solicitadas por los clientes, con la finalidad de acreditar diversos aspectos de su relación contractual con la empresa.
+- Duplicado de contrato u otro documento: Cobro por emisión y entrega de copia de documentos vinculados a la contratación y administración de la cuenta u operación.
+- Transacciones a través de otras instituciones: Cobro por pagos, retiros y/o consultas que se realizan en una empresa financiera o terceros distintos a la empresa en que se contrató el producto o servicio.
+- Gestión para compra de deuda: Cobro por las gestiones y verificaciones realizadas ante la empresa acreedora para efectuar el pago de la deuda.
+- Cargos recurrentes: Cobro por el servicio de pago con cargo a la línea de la tarjeta de crédito o cuenta de ahorro / corriente de servicios, solicitados por el cliente.
+Evaluación de documentos
+- Testamento y/o declaratoria de herederos: Cobro por la revisión de la declaratoria de herederos o testamento del titular, a efectos de que los herederos puedan disponer de los fondos de la cuenta del fallecido.
+- Poderes: Cobro por la revisión, análisis y registro de las facultades de los representantes legales del cliente para la realización de operaciones en la empresa.
+Medio de seguridad para transacciones por internet
+- Emisión de medio de seguridad: Cobro por la primera emisión, entrega y/o puesta a disposición del medio de seguridad para realizar transacciones por medios virtuales.
+- Reposición de medio de seguridad: Cobro por la reposición del medio de seguridad para acceder a transacciones por medios virtuales.
+Transferencias
+- Transferencia en la misma empresa: Cobro por la realización de transferencia a una cuenta en la misma empresa ubicada en la misma localidad, diferente localidad, localidad exclusiva o en el extranjero.
+- Transferencia a otra empresa: Cobro por la realización de transferencia a una cuenta en otra empresa ubicada en la misma localidad, diferente localidad, localidad exclusiva o en el extranjero.
+- Transferencias desde otra entidad: Cobro por la realización de transferencia desde una cuenta ubicada en otra empresa.
+Cargos asociados a cheques u órdenes de pago
+- Emisión de talonario de cheques / órdenes de pago: Cobro por la emisión, entrega y/o puesta a disposición de talonario de cheques / órdenes de pago.
+- Emisión de cheques / órdenes de pago: Cobro por la emisión, entrega y/o puesta a disposición de cheques / órdenes de pago.
+- Cheque / orden de pago rechazada: Cobro por cheque / orden de pago rechazada por falta de fondos o formalidades. Comprende todas las gestiones de verificación de fondos en la(s) cuenta(s) del cliente.
+- Anulación de cheque / orden de pago: Anulación de cheque / orden de pago por desistimiento del cliente. Comprende todas las gestiones de verificación de fondos en la(s) cuenta(s) del cliente.
+- Operaciones asociadas a cheques u órdenes de pago: Cobro por la suspensión de pago por extravío o robo, consulta, certificación, entre otros. Comprende todas las gestiones de verificación de fondos en la(s) cuenta(s) del cliente.'''
+
+[[tabla]]
+articulo = "comisiones-anexo-2"
+como = "comisiones-4"
+titulo = "Anexo 2. Conceptos de gastos según tipo de operación"
+seccion = "Anexos"
+texto = '''
+Operaciones activas
+- Seguros: Seguros asociados a operaciones crediticias considerados como una condición para contratar. En caso del seguro de desgravamen incluye indistintamente si es o no condición para contratar. No incluye otros seguros que pueden comercializarse sin estar asociados a un crédito.
+- Gastos registrales: Aplica para cobros por inscripciones, bloqueos, consultas, entre otros, según tarifario de Registros Públicos.
+- Gastos notariales: Cobros por trámites que requieren realizarse mediante Notario Público en el marco de un préstamo, según tarifario de Notaría. Incluye el cobro por protesto de pagaré solo en los casos que no se haya pactado clausula liberatoria de protesto.
+- Gastos por tasación: Cobros por servicios de tasación de bienes en el marco de un préstamo, según tarifario de Tasador.
+- Gastos legales: Cobros por servicios legales complementarios, tales como, documentos para legalizaciones, reportes legales, estudios, etc., relacionado con operaciones activas, según tarifario del proveedor externo. No incluye gestiones de cobranza.
+- Gastos por Fondos de Garantía: Gasto por fondos de garantía a microempresas, tales como FOGAPI, FOGEM u otros similares.
+- Gastos por servicios COFIDE: Gastos por servicios provistos por COFIDE a microempresas en el marco de un crédito.
+- Gasto por GPS: Cobro por servicios relacionados con la gestión del GPS requerido en un crédito vehicular (instalación, mantenimiento, reposición, etc.). Según tarifario de proveedor, en créditos vehiculares que requieran su instalación.
+- Gasto por custodia de garantía luego de la cancelación del crédito: Costo por custodia de la garantía luego de la cancelación del crédito, cuando el custodio es un tercero.
+- Gasto por casillero (créditos convenio): Gasto trasladado por uso de casillero para el descuento automático de la cuota de pago del cliente en la planilla de su empleador, siempre que exista otro canal para efectuarlo libre de costo.
+Transversales
+- Gasto por servicio de corresponsalía/recaudación: Costo por transacciones (depósitos, pagos, retiro de efectivo, etc.) realizados a través de otras instituciones.
+- Gasto por cheques u órdenes de pago: Costos relacionados con la gestión de cheques de otras empresas (emisión, cobro, rechazo) en donde se traslada dicho costo al cliente.
+- Gasto por transferencias: Cobros trasladados de otras empresas al cliente por transferencias recibidas o realizadas. Cuando la empresa no forme parte del mecanismo del servicio de canje y compensación.
+- Gasto por consulta RENIEC: Consultas realizadas a RENIEC para la verificación del cliente, no relacionada con evaluación crediticia.
+- Servicios de emergencia en el exterior: Reposición de tarjeta o entrega de efectivo de emergencia, cuyo servicio y costo es fijado por proveedores en el exterior.'''
