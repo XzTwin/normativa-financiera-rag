@@ -166,15 +166,17 @@ def test_la_repregunta_se_busca_junto_con_la_anterior(ajustes):
     assert mensajes[2] == {"role": "assistant", "content": "Sí."}  # sin las citas de antes
 
 
-def _error(clase, codigo):
+def _error(clase, codigo, detalle=""):
     pedido = httpx.Request("POST", "https://ejemplo.pe")
-    return clase("error", response=httpx.Response(codigo, request=pedido), body=None)
+    respuesta = httpx.Response(codigo, request=pedido, text=detalle)
+    return clase("error", response=respuesta, body=None)
 
 
 @pytest.mark.parametrize(
     ("error", "aviso"),
     [
         (_error(openai.AuthenticationError, 401), "RAG_API_KEY"),
+        (_error(openai.BadRequestError, 400, "API key not valid."), "RAG_API_KEY"),
         (_error(openai.RateLimitError, 429), "límite de uso"),
         (_error(openai.InternalServerError, 503), "error 503"),
         (openai.APIConnectionError(request=httpx.Request("POST", "https://x.pe")), "conexión"),

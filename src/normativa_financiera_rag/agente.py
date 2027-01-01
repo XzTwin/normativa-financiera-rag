@@ -236,7 +236,12 @@ class Agente:
         lectura = Lectura()
         # Una repregunta como "¿y si es hipotecario?" sola no alcanza para buscar.
         previa = f"{historial[-1].pregunta} " if historial else ""
-        documentos = lectura.agregar(self.buscar(previa + pregunta))
+        encontrados = self.buscar(previa + pregunta)
+        if trae_un_prestamo(pregunta, previa):
+            # El ahorro depende de la regla de las dos cuotas, así que esa siempre va primero.
+            regla = self.buscar(REGLA_DE_LAS_CUOTAS)[0]
+            encontrados = [regla, *(e for e in encontrados if e.articulo != regla.articulo)]
+        documentos = lectura.agregar(encontrados)
 
         if not self.modelo:
             respuesta = _solo_busqueda(lectura, "Falta conectar un modelo de IA (ver el README).")
@@ -255,9 +260,6 @@ class Agente:
         dicho = [pregunta, *(f"{t.pregunta}\n{t.respuesta}" for t in historial)]
         calculos: list[dict] = []
         tokens = self._calcular_antes(pregunta, historial, lectura, calculos, dicho)
-        if calculos:
-            # El ahorro depende de la regla de las dos cuotas, así que el modelo siempre la lee.
-            documentos += "\n\n" + lectura.agregar(self.buscar(REGLA_DE_LAS_CUOTAS)[:1])
 
         mensajes: list[dict] = [{"role": "system", "content": INSTRUCCIONES}]
         for turno in historial:
@@ -383,7 +385,9 @@ def _solo_busqueda(lectura: Lectura, aviso: str) -> Respuesta:
 
 def _explicar(error: OpenAIError) -> str:
     """Convierte el error del servicio en algo que se pueda arreglar."""
-    if isinstance(error, AuthenticationError | PermissionDeniedError):
+    # Google contesta 400 y no 401 cuando la clave está mal.
+    detalle = error.response.text if isinstance(error, APIStatusError) else ""
+    if "API key" in detalle or isinstance(error, AuthenticationError | PermissionDeniedError):
         return "El servicio de IA no aceptó la clave. Revisa RAG_API_KEY en el archivo .env."
     if isinstance(error, RateLimitError):
         return "Se llegó al límite de uso del servicio de IA. Espera un minuto y vuelve a probar."

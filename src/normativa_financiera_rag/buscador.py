@@ -48,6 +48,12 @@ SINONIMOS = {
     "infocorp": "centrales riesgo",
 }
 
+# Lo mismo, cuando hace falta más de una palabra para entenderlo.
+FRASES = {
+    r"\b(pag\w+|abon\w+) (de )?mas\b": "pago anticipado adelanto cuotas",
+    r"\bpor adelantado\b": "pago anticipado adelanto cuotas",
+}
+
 _stemmer = snowballstemmer.stemmer("spanish")
 
 
@@ -141,8 +147,10 @@ class Buscador:
         self.bm25 = BM25([raices(t) for t in textos])
 
     def _terminos(self, consulta: str) -> list[str]:
+        simple = sin_tildes(consulta.lower())
+        frases = " ".join(otras for frase, otras in FRASES.items() if re.search(frase, simple))
         escritas = [self.escritura.get(sin_tildes(p), p) for p in palabras(consulta)]
-        propias = raices(escritas)
+        propias = raices(escritas + frases.split())
         return propias + [raiz for propia in propias for raiz in _SINONIMOS.get(propia, [])]
 
     def buscar(
