@@ -23,6 +23,7 @@ from openai import (
     RateLimitError,
 )
 
+from normativa_financiera_rag import ejemplos
 from normativa_financiera_rag.ajustes import Ajustes
 from normativa_financiera_rag.buscador import Buscador, Resultado
 from normativa_financiera_rag.calculadora import simular_prestamo
@@ -39,7 +40,8 @@ VUELTAS = 5
 TURNOS_DE_MEMORIA = 4
 LARGO_SIN_CITAS = 250  # un saludo o una repregunta caben aquí y no necesitan cita
 REGLA_DE_LAS_CUOTAS = "pago anticipado y adelanto de cuotas"
-CITA = re.compile(r"(\s*)\[(\d[\d.,\s]*)\]")
+CITA = re.compile(r"(\s{0,3})\[(\d[\d.,\s]{0,80})\]")
+CITA_DEL_CALCULO = re.compile(r"\s{0,3}\[c[aá]lculo\]", re.IGNORECASE)  # a veces la cita
 
 INSTRUCCIONES = f"""\
 Explicas sus derechos a los usuarios de bancos, cajas y financieras del Perú.
@@ -217,7 +219,7 @@ class Agente:
         self.ajustes = ajustes or Ajustes()
         self.modelo = modelo or (Modelo(self.ajustes) if self.ajustes.tiene_modelo else None)
         self.articulos = cargar(self.ajustes.corpus)
-        self.buscador = Buscador(self.articulos)
+        self.buscador = Buscador(self.articulos, ejemplos=ejemplos.cargar(self.ajustes.ejemplos))
         self.cargar_vectores()
 
     def cargar_vectores(self) -> None:
@@ -405,7 +407,7 @@ def _numerar_citas(texto: str, lectura: Lectura) -> tuple[str, list[Fuente]]:
             validas.append(f"[{orden.index(numero) + 1}]")
         return cita[1] + "".join(validas) if validas else ""
 
-    texto = CITA.sub(cambiar, texto).strip()
+    texto = CITA.sub(cambiar, CITA_DEL_CALCULO.sub("", texto)).strip()
     return texto, [_fuente(i, lectura.resultados[n - 1]) for i, n in enumerate(orden, start=1)]
 
 

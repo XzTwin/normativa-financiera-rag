@@ -42,6 +42,8 @@ Las normas están en `corpus/articulos.jsonl`, separadas en 234 artículos con e
 
 `buscador.py` hace dos búsquedas y las junta. Una compara palabras (BM25) y sirve para términos exactos, como "membresía". La otra compara significado (embeddings) y sirve cuando uno pregunta "me clonaron la tarjeta" y la norma dice "operaciones no reconocidas". Al juntarlas pesa más la segunda.
 
+Al lado de cada parte de la norma hay unas preguntas escritas como las haría la gente, en `corpus/ejemplos.jsonl`. El artículo de los reclamos se titula "Cómputo de plazos" y uno pregunta "¿cuánto se demora el banco en responder mi reclamo?", así que la búsqueda también mira ahí. Las escribió Qwen3 4B, un modelo que corre en la computadora, leyendo solo la norma. Nunca vio las preguntas con las que mido el asistente.
+
 `agente.py` le pasa los artículos al modelo y le da dos herramientas: buscar otra vez y simular un préstamo. Al final revisa que cada cita apunte a un artículo que el modelo de verdad leyó, y borra las que no. Una respuesta larga sin ninguna cita no se muestra.
 
 `cifras.py` existe por algo que pasó en las pruebas. Un modelo respondió "ahorras aproximadamente 240 soles" sin haber usado la calculadora, y el ahorro real era de más de 1,100. Ahora cada número de la respuesta tiene que estar en la pregunta, en la norma o en la calculadora. Si no está, el modelo tiene que corregirlo, y si insiste, la respuesta no se muestra.
@@ -60,11 +62,12 @@ En `evaluacion/preguntas.toml` hay 124 preguntas con su respuesta, comprobada en
 
 Lo primero es que encuentre el artículo correcto, porque si no lo lee no puede responder bien:
 
-| Cómo busca | Sale primero | Sale entre los 6 que lee |
-|---|---|---|
-| Solo por palabras | 19% | 65% |
-| Por palabras y significado, con el mismo peso | 42% | 84% |
-| Con más peso al significado | 48% | 90% |
+| Cómo busca | Sale primero | Entre los 3 primeros | Entre los 6 que lee |
+|---|---|---|---|
+| Solo por palabras | 19% | 55% | 65% |
+| Por palabras y significado, con el mismo peso | 42% | 74% | 84% |
+| Con más peso al significado | 48% | 77% | 90% |
+| Mirando también las preguntas de ejemplo | 55% | 84% | 90% |
 
 Son los resultados con 31 preguntas que están aparte. Para mejorar la búsqueda se miran las otras, y de estas solo la nota final. La parte del significado está medida con EmbeddingGemma, un modelo que corre en la computadora. Con el de Google los números pueden cambiar.
 

@@ -33,6 +33,7 @@ class Ajustes(BaseSettings):
     proxies: int = 0  # cuántos servidores propios hay entre internet y la aplicación
 
     corpus: Path = RAIZ / "corpus" / "articulos.jsonl"
+    ejemplos: Path = RAIZ / "corpus" / "ejemplos.jsonl"
     datos: Path = RAIZ / "data"
 
     @property

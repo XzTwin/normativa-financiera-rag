@@ -42,4 +42,10 @@ def ajustes(tmp_path: Path, articulos: list[Articulo]) -> Ajustes:
     """Ajustes que no miran el .env de la máquina ni usan internet."""
     corpus = tmp_path / "articulos.jsonl"
     guardar(articulos, corpus)
-    return Ajustes(_env_file=None, api_key="", corpus=corpus, datos=tmp_path / "data")
+    return Ajustes(
+        _env_file=None,
+        api_key="",
+        corpus=corpus,
+        ejemplos=tmp_path / "ejemplos.jsonl",
+        datos=tmp_path / "data",
+    )

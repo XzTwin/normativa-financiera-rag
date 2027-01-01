@@ -19,7 +19,7 @@ from tests.test_agente import ModeloDeMentira, dice
 
 CASOS = cargar_casos(RAIZ / "evaluacion" / "preguntas.toml")
 ARTICULOS = {a.id: a for a in cargar(RAIZ / "corpus" / "articulos.jsonl")}
-MINIMO = 0.58  # si la búsqueda por palabras baja de aquí, el cambio no pasa
+MINIMO = 0.72  # si la búsqueda por palabras baja de aquí, el cambio no pasa
 RECLAMO = Caso("plazo del reclamo", articulos=["reclamo"], datos=["15 días|quince días"])
 
 

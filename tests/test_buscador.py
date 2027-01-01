@@ -5,6 +5,7 @@ from normativa_financiera_rag.buscador import (
     LARGO_LECTURA,
     LARGO_TROZO,
     Buscador,
+    huella,
     palabras,
     raices,
     trocear,
@@ -34,6 +35,13 @@ def test_encuentra_el_articulo_aunque_falten_tildes(articulos, consulta, esperad
 
 def test_si_nada_coincide_no_devuelve_nada(articulos):
     assert Buscador(articulos).buscar("receta de ceviche") == []
+
+
+def test_las_preguntas_de_ejemplo_ayudan_a_encontrar_pero_no_se_leen(articulos):
+    ejemplos = {huella(articulos[0].texto): "¿Me conviene amortizar?"}
+    (encontrado,) = Buscador(articulos, ejemplos=ejemplos).buscar("amortizar")
+    assert encontrado.articulo.id == "pago"
+    assert "amortizar" not in encontrado.texto
 
 
 def test_el_significado_encuentra_lo_que_las_palabras_no(articulos):

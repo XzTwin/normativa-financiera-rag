@@ -4,7 +4,6 @@ Usa el cliente de OpenAI porque Gemini, Azure OpenAI y los modelos locales acept
 formato. Cambiar de servicio es cambiar el .env.
 """
 
-import hashlib
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -13,7 +12,7 @@ import numpy as np
 from openai import OpenAI, RateLimitError, omit
 
 from normativa_financiera_rag.ajustes import Ajustes
-from normativa_financiera_rag.buscador import Trozo
+from normativa_financiera_rag.buscador import Trozo, huella
 from normativa_financiera_rag.corpus import Articulo
 
 POR_PEDIDO = 20
@@ -64,7 +63,7 @@ class Modelo:
         return [
             self.ajustes.plantilla_documento.format(
                 titulo=f"{articulos[t.articulo].norma}. {articulos[t.articulo].titulo}",
-                texto=t.texto,
+                texto=t.para_buscar,
             )
             for t in trozos
         ]
@@ -72,7 +71,7 @@ class Modelo:
     def cargar_vectores(self, articulos: list[Articulo], trozos: list[Trozo]) -> np.ndarray | None:
         """Lee los vectores guardados. Devuelve None si falta alguno."""
         guardados = _leer(self._archivo)
-        huellas = [_huella(t) for t in self._textos_a_vectorizar(articulos, trozos)]
+        huellas = [huella(t) for t in self._textos_a_vectorizar(articulos, trozos)]
         if not all(h in guardados for h in huellas):
             return None
         return np.stack([guardados[h] for h in huellas])
@@ -83,14 +82,14 @@ class Modelo:
         """Pide los vectores que faltan y los guarda cada tanto, por si se corta."""
         textos = self._textos_a_vectorizar(articulos, trozos)
         guardados = _leer(self._archivo)
-        faltan = [t for t in dict.fromkeys(textos) if _huella(t) not in guardados]
+        faltan = [t for t in dict.fromkeys(textos) if huella(t) not in guardados]
         for inicio in range(0, len(faltan), POR_PEDIDO):
             grupo = faltan[inicio : inicio + POR_PEDIDO]
             vectores = self._con_paciencia(grupo, avisar)
-            guardados |= {_huella(t): v for t, v in zip(grupo, vectores, strict=True)}
+            guardados |= {huella(t): v for t, v in zip(grupo, vectores, strict=True)}
             _escribir(self._archivo, guardados)
             avisar(f"  {len(textos) - len(faltan) + inicio + len(grupo)} de {len(textos)}")
-        return np.stack([guardados[_huella(t)] for t in textos])
+        return np.stack([guardados[huella(t)] for t in textos])
 
     def _con_paciencia(self, textos: list[str], avisar: Callable[[str], None]) -> np.ndarray:
         for intento in range(1, INTENTOS + 1):
@@ -107,11 +106,6 @@ class Modelo:
     def _archivo(self) -> Path:
         nombre = self.ajustes.modelo_embeddings.replace("/", "-").replace(":", "-")
         return self.ajustes.datos / f"vectores-{nombre}.npz"
-
-
-def _huella(texto: str) -> str:
-    """Identifica un texto. Si la norma cambia, cambia la huella y se vuelve a pedir su vector."""
-    return hashlib.sha256(texto.encode()).hexdigest()
 
 
 def _leer(archivo: Path) -> dict[str, np.ndarray]:

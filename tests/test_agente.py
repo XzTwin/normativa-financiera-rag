@@ -66,7 +66,7 @@ def test_responde_con_la_fuente_que_cito(ajustes):
 
 
 def test_borra_las_citas_inventadas_y_renumera_las_demas(ajustes):
-    modelo = ModeloDeMentira(dice("Uno [2]. Dos [9]. Tres [1, 2]. Cuatro [29.3]."))
+    modelo = ModeloDeMentira(dice("Uno [2]. Dos [9]. Tres [1, 2]. Cuatro [29.3] [cálculo]."))
     r = Agente(ajustes, modelo).responder("tarjeta de crédito, reclamo y cuotas")
     assert r.texto == "Uno [1]. Dos. Tres [2][1]. Cuatro."
     assert [f.numero for f in r.fuentes] == [1, 2]

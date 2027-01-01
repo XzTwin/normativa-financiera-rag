@@ -6,4 +6,5 @@
 !README.md
 !src
 !corpus/articulos.jsonl
+!corpus/ejemplos.jsonl
 **/__pycache__

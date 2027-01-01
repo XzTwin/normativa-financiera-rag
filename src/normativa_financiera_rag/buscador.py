@@ -6,10 +6,11 @@ RRF une las dos listas mirando solo el puesto de cada resultado. El significado 
 preguntas de evaluacion/ mostraron que, con el mismo peso, las palabras lo estorbaban.
 """
 
+import hashlib
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from math import log
 
@@ -88,6 +89,11 @@ class Trozo:
     articulo: int
     orden: int
     texto: str
+    ejemplos: str = ""  # preguntas de la calle que responde (ver ejemplos.py)
+
+    @property
+    def para_buscar(self) -> str:
+        return f"{self.texto}\n{self.ejemplos}".strip()
 
 
 @dataclass(frozen=True)
@@ -97,16 +103,27 @@ class Resultado:
     puntaje: float
 
 
-def trocear(articulos: Sequence[Articulo], largo: int = LARGO_TROZO) -> list[Trozo]:
+def huella(texto: str) -> str:
+    """Identifica un texto. Si cambia aunque sea una letra, la huella es otra."""
+    return hashlib.sha256(texto.encode()).hexdigest()
+
+
+def trocear(
+    articulos: Sequence[Articulo], ejemplos: Mapping[str, str] | None = None
+) -> list[Trozo]:
     """Parte los artículos largos en trozos, sin cortar un inciso por la mitad."""
+    ejemplos = ejemplos or {}
     trozos = []
     for i, articulo in enumerate(articulos):
         grupos = [""]
         for parrafo in articulo.texto.split("\n"):
-            if grupos[-1] and len(grupos[-1]) + len(parrafo) > largo:
+            if grupos[-1] and len(grupos[-1]) + len(parrafo) > LARGO_TROZO:
                 grupos.append("")
             grupos[-1] = f"{grupos[-1]}\n{parrafo}".strip()
-        trozos += [Trozo(i, orden, texto) for orden, texto in enumerate(grupos)]
+        trozos += [
+            Trozo(i, orden, texto, ejemplos.get(huella(texto), ""))
+            for orden, texto in enumerate(grupos)
+        ]
     return trozos
 
 
@@ -134,12 +151,19 @@ class BM25:
 
 
 class Buscador:
-    def __init__(self, articulos: Sequence[Articulo], vectores: np.ndarray | None = None):
+    def __init__(
+        self,
+        articulos: Sequence[Articulo],
+        vectores: np.ndarray | None = None,
+        ejemplos: Mapping[str, str] | None = None,
+    ):
         self.articulos = articulos
-        self.trozos = trocear(articulos)
+        self.trozos = trocear(articulos, ejemplos)
         self.vectores = vectores
         textos = [
-            palabras(f"{articulos[t.articulo].titulo}\n{articulos[t.articulo].seccion}\n{t.texto}")
+            palabras(
+                f"{articulos[t.articulo].titulo}\n{articulos[t.articulo].seccion}\n{t.para_buscar}"
+            )
             for t in self.trozos
         ]
         # "interes" sin tilde se busca como "interés", que es como aparece en las normas.

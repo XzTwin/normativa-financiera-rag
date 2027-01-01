@@ -1,4 +1,4 @@
-"""Comandos: rag servir, preguntar, evaluar, indexar y corpus."""
+"""Comandos: rag servir, preguntar, evaluar, indexar, ejemplos y corpus."""
 
 import argparse
 import logging
@@ -9,7 +9,7 @@ from collections import Counter
 from openai import OpenAIError
 from pydantic import SecretStr
 
-from normativa_financiera_rag import corpus, evaluacion
+from normativa_financiera_rag import corpus, ejemplos, evaluacion
 from normativa_financiera_rag.agente import Agente, _explicar
 from normativa_financiera_rag.ajustes import RAIZ, Ajustes
 
@@ -74,6 +74,17 @@ def evaluar(argumentos: argparse.Namespace) -> None:
     print(f"\n{evaluacion.tabla_de_respuestas(revisiones)}\n\nEl detalle está en {archivo}")
 
 
+def escribir_ejemplos(_: argparse.Namespace) -> None:
+    """Le pide al modelo preguntas de ejemplo para las partes de la norma que no tienen."""
+    agente = Agente()
+    if not agente.modelo:
+        print("Para esto hace falta RAG_API_KEY en el archivo .env.")
+        return
+    trozos, archivo = agente.buscador.trozos, agente.ajustes.ejemplos
+    ejemplos.escribir(agente.articulos, trozos, agente.modelo, archivo, print)
+    print("Listo. Corre rag indexar para que la búsqueda por significado también las use.")
+
+
 def armar_corpus(_: argparse.Namespace) -> None:
     """Baja las normas otra vez y rehace corpus/articulos.jsonl."""
     ajustes = Ajustes()
@@ -119,6 +130,9 @@ def main() -> None:
     comando.set_defaults(accion=evaluar)
 
     comandos.add_parser("indexar", help=indexar.__doc__).set_defaults(accion=indexar)
+    comandos.add_parser("ejemplos", help=escribir_ejemplos.__doc__).set_defaults(
+        accion=escribir_ejemplos
+    )
     comandos.add_parser("corpus", help=armar_corpus.__doc__).set_defaults(accion=armar_corpus)
 
     argumentos = parser.parse_args()
