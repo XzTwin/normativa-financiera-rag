@@ -11,3 +11,7 @@ def test_pagando_300_al_mes():
 
 def test_pagando_200_al_mes():
     assert simular_pagos(1000, 0.10, 200) == (8, 456.41)
+
+
+def test_pagando_256_al_mes():
+    assert simular_pagos(1000, 0.10, 256) == (6, 332.36)
