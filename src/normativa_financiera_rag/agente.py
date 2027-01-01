@@ -4,7 +4,8 @@
    trae los números de un préstamo, antes se hace la cuenta.
 2. El modelo puede pedir otra búsqueda o la calculadora. Se ejecuta aquí y se le devuelve.
 3. Al final se revisa que cada cita apunte a un artículo que de verdad leyó, y que cada cifra
-   salga de esos artículos, de la pregunta o de la calculadora.
+   salga de esos artículos, de la pregunta o de la calculadora. Si algo falla, se le pide corregir
+   una vez. Si insiste, se muestran solo los artículos.
 """
 
 import json
@@ -28,12 +29,15 @@ from normativa_financiera_rag.calculadora import simular_prestamo
 from normativa_financiera_rag.cifras import datos_supuestos, sin_respaldo, trae_un_prestamo
 from normativa_financiera_rag.corpus import cargar
 from normativa_financiera_rag.modelo import Modelo
+from normativa_financiera_rag.proteccion import explicar_ocultos, limpiar
 
 registro = logging.getLogger(__name__)
 
 SIN_RESPUESTA = "No encontré eso en mis documentos."
+LIMITE_DE_USO = "Se llegó al límite de uso del servicio de IA. Espera un minuto y vuelve a probar."
 VUELTAS = 5
 TURNOS_DE_MEMORIA = 4
+LARGO_SIN_CITAS = 250  # un saludo o una repregunta caben aquí y no necesitan cita
 REGLA_DE_LAS_CUOTAS = "pago anticipado y adelanto de cuotas"
 CITA = re.compile(r"(\s*)\[(\d[\d.,\s]*)\]")
 
@@ -80,10 +84,15 @@ simular_prestamo con los números que escribió. Basta con el monto y dos de est
 cuántas cuotas faltan y la TEA. No supongas ningún dato. Si faltan datos o pregunta otra cosa,
 responde solo "no"."""
 
-CORRECCION = """\
+CORREGIR_CIFRAS = """\
 Estas cifras no salen de los documentos ni de la calculadora: {cifras}. Si son la cuenta de un
 préstamo, usa simular_prestamo. Si no, quítalas. Escribe otra vez la respuesta completa, sin
 mencionar esta corrección."""
+
+CORREGIR_CITAS = f"""\
+Tu respuesta no cita ningún documento. Escríbela otra vez y pon después de cada dato el número del
+documento que lo respalda. Si los documentos no responden la pregunta, escribe "{SIN_RESPUESTA}" y
+di en una oración en qué sí puedes ayudar. No menciones esta corrección."""
 
 BUSQUEDA = {
     "type": "function",
@@ -156,6 +165,7 @@ class Turno:
 @dataclass(frozen=True)
 class Fuente:
     numero: int
+    id: str
     norma: str
     titulo: str
     texto: str
@@ -171,6 +181,7 @@ class Respuesta:
     fuentes: list[Fuente] = field(default_factory=list)
     calculos: list[dict] = field(default_factory=list)
     aviso: str = ""
+    ocultos: list[str] = field(default_factory=list)  # qué datos personales traía la pregunta
     tokens: int = 0
     segundos: float = 0.0
 
@@ -229,11 +240,8 @@ class Agente:
                 registro.warning("Sin embeddings en esta búsqueda, sigo solo con BM25: %s", error)
         return self.buscador.buscar(consulta, self.ajustes.articulos_por_busqueda, vector)
 
-    def responder(self, pregunta: str, historial: list[Turno] | None = None) -> Respuesta:
-        """Responde una pregunta. Si el modelo falla, entrega los artículos encontrados."""
-        inicio = time.perf_counter()
-        historial = (historial or [])[-TURNOS_DE_MEMORIA:]
-        lectura = Lectura()
+    def encontrar(self, pregunta: str, historial: list[Turno]) -> list[Resultado]:
+        """La búsqueda con la que empieza cada respuesta."""
         # Una repregunta como "¿y si es hipotecario?" sola no alcanza para buscar.
         previa = f"{historial[-1].pregunta} " if historial else ""
         encontrados = self.buscar(previa + pregunta)
@@ -241,16 +249,37 @@ class Agente:
             # El ahorro depende de la regla de las dos cuotas, así que esa siempre va primero.
             regla = self.buscar(REGLA_DE_LAS_CUOTAS)[0]
             encontrados = [regla, *(e for e in encontrados if e.articulo != regla.articulo)]
-        documentos = lectura.agregar(encontrados)
+        return encontrados
 
-        if not self.modelo:
-            respuesta = _solo_busqueda(lectura, "Falta conectar un modelo de IA (ver el README).")
+    def responder(
+        self, pregunta: str, historial: list[Turno] | None = None, sin_modelo: str = ""
+    ) -> Respuesta:
+        """Responde una pregunta. Si el modelo falla, entrega los artículos encontrados.
+
+        Con `sin_modelo` se entregan solo los artículos, y ese texto explica por qué.
+        """
+        inicio = time.perf_counter()
+        pregunta, ocultos = limpiar(pregunta)
+        historial = [
+            Turno(limpiar(turno.pregunta)[0], limpiar(turno.respuesta)[0])
+            for turno in (historial or [])[-TURNOS_DE_MEMORIA:]
+        ]
+        lectura = Lectura()
+        documentos = lectura.agregar(self.encontrar(pregunta, historial))
+
+        if not self.modelo or sin_modelo:
+            respuesta = _solo_busqueda(
+                lectura, sin_modelo or "Falta conectar un modelo de IA (ver el README)."
+            )
         else:
             try:
                 respuesta = self._conversar(pregunta, historial, documentos, lectura)
             except OpenAIError as error:
                 registro.warning("El modelo falló: %s", error)
                 respuesta = _solo_busqueda(lectura, _explicar(error))
+        if ocultos:
+            respuesta.ocultos = ocultos
+            respuesta.aviso = f"{explicar_ocultos(ocultos)} {respuesta.aviso}".strip()
         respuesta.segundos = round(time.perf_counter() - inicio, 2)
         return respuesta
 
@@ -284,22 +313,17 @@ class Agente:
             if mensaje.tool_calls:
                 continue
 
-            respaldo = [*dicho, *lectura.leido, json.dumps(calculos)]
-            inventadas = sin_respaldo(mensaje.content or "", respaldo)
-            if not inventadas:
+            correccion, aviso = _revisar(mensaje.content or "", lectura, calculos, dicho)
+            if not correccion:
                 break
-            registro.warning("El modelo escribió cifras sin respaldo: %s", ", ".join(inventadas))
             if corregido or not quedan:
-                respuesta = _solo_busqueda(
-                    lectura, "La respuesta traía cifras que no pude comprobar."
-                )
+                respuesta = _solo_busqueda(lectura, aviso)
                 respuesta.calculos, respuesta.tokens = calculos, tokens
                 return respuesta
             corregido = True
-            correccion = CORRECCION.format(cifras=", ".join(inventadas))
             mensajes.append({"role": "user", "content": correccion})
 
-        texto, fuentes = _revisar_citas(mensaje.content or "", lectura)
+        texto, fuentes = _numerar_citas(mensaje.content or "", lectura)
         modo = "respuesta" if texto and not texto.startswith(SIN_RESPUESTA) else "sin_respuesta"
         return Respuesta(texto or SIN_RESPUESTA, modo, fuentes, calculos, tokens=tokens)
 
@@ -347,22 +371,39 @@ def _sin_citas(texto: str) -> str:
     return CITA.sub("", texto)
 
 
-def _revisar_citas(texto: str, lectura: Lectura) -> tuple[str, list[Fuente]]:
+def _revisar(
+    texto: str, lectura: Lectura, calculos: list[dict], dicho: list[str]
+) -> tuple[str, str]:
+    """Busca lo que no se puede mostrar. Devuelve qué pedirle al modelo y cómo explicarlo."""
+    if inventadas := sin_respaldo(texto, [*dicho, *lectura.leido, json.dumps(calculos)]):
+        registro.warning("El modelo escribió cifras sin respaldo: %s", ", ".join(inventadas))
+        pedido = CORREGIR_CIFRAS.format(cifras=", ".join(inventadas))
+        return pedido, "La respuesta traía cifras que no pude comprobar."
+    con_respaldo = calculos or any(_citados(c[2], lectura) for c in CITA.finditer(texto))
+    if len(texto) > LARGO_SIN_CITAS and not con_respaldo and not texto.startswith(SIN_RESPUESTA):
+        registro.warning("El modelo respondió sin citar ningún documento.")
+        return CORREGIR_CITAS, "La respuesta no citaba ninguna norma."
+    return "", ""
+
+
+def _citados(contenido: str, lectura: Lectura) -> list[int]:
+    """Los números de una cita que de verdad son un documento."""
+    # "[29.3]" es el número de un artículo y "[9]" puede no existir: ninguna sirve.
+    numeros = [int(n) for n in re.findall(r"[\d.]+", contenido) if n.isdigit()]
+    return [n for n in numeros if 1 <= n <= len(lectura.resultados)]
+
+
+def _numerar_citas(texto: str, lectura: Lectura) -> tuple[str, list[Fuente]]:
     """Quita las citas a documentos que no existen y numera las demás desde 1."""
     orden: list[int] = []
 
     def cambiar(cita: re.Match) -> str:
-        espacio, contenido = cita.groups()
         validas = []
-        for numero in re.findall(r"[\d.]+", contenido):
-            # "[29.3]" es el número de un artículo y "[9]" puede no existir: ninguna sirve.
-            if not numero.isdigit() or not 1 <= int(numero) <= len(lectura.resultados):
-                registro.warning("El modelo citó [%s], que no es un documento.", numero)
-                continue
-            if int(numero) not in orden:
-                orden.append(int(numero))
-            validas.append(f"[{orden.index(int(numero)) + 1}]")
-        return espacio + "".join(validas) if validas else ""
+        for numero in _citados(cita[2], lectura):
+            if numero not in orden:
+                orden.append(numero)
+            validas.append(f"[{orden.index(numero) + 1}]")
+        return cita[1] + "".join(validas) if validas else ""
 
     texto = CITA.sub(cambiar, texto).strip()
     return texto, [_fuente(i, lectura.resultados[n - 1]) for i, n in enumerate(orden, start=1)]
@@ -370,9 +411,8 @@ def _revisar_citas(texto: str, lectura: Lectura) -> tuple[str, list[Fuente]]:
 
 def _fuente(numero: int, resultado: Resultado) -> Fuente:
     datos = asdict(resultado.articulo)
-    return Fuente(
-        numero, **{c: datos[c] for c in ("norma", "titulo", "texto", "url", "actualizado", "nota")}
-    )
+    campos = ("id", "norma", "titulo", "texto", "url", "actualizado", "nota")
+    return Fuente(numero, **{campo: datos[campo] for campo in campos})
 
 
 def _solo_busqueda(lectura: Lectura, aviso: str) -> Respuesta:
@@ -390,7 +430,7 @@ def _explicar(error: OpenAIError) -> str:
     if "API key" in detalle or isinstance(error, AuthenticationError | PermissionDeniedError):
         return "El servicio de IA no aceptó la clave. Revisa RAG_API_KEY en el archivo .env."
     if isinstance(error, RateLimitError):
-        return "Se llegó al límite de uso del servicio de IA. Espera un minuto y vuelve a probar."
+        return LIMITE_DE_USO
     if isinstance(error, APIConnectionError):
         return "No hay conexión con el servicio de IA."
     if isinstance(error, APIStatusError):

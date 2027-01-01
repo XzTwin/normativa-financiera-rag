@@ -1,0 +1,49 @@
+# Corre con cada cambio. Si algo falla, el cambio queda marcado en rojo.
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  codigo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Cada acción va fijada a un commit: una etiqueta la puede mover otra persona.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.14.0"
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      # Incluye el mínimo de la búsqueda: si un cambio la empeora, no pasa.
+      - run: uv run pytest
+      - name: Publica la tabla de la búsqueda
+        run: uv run rag evaluar >> "$GITHUB_STEP_SUMMARY"
+
+  imagen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --tag rag .
+      - name: La imagen arranca y contesta
+        run: |
+          docker run --detach --name rag --publish 8000:8000 rag
+          curl --silent --fail --retry 15 --retry-delay 1 --retry-all-errors \
+            http://localhost:8000/api/estado
+          curl --silent --fail --json '{"pregunta": "¿Hay tarjetas sin membresía?"}' \
+            http://localhost:8000/api/preguntar | grep "sin comisión de membresía"
+      - if: failure()
+        run: docker logs rag

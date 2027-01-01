@@ -56,6 +56,12 @@ def sin_respaldo(respuesta: str, fuentes: Iterable[str]) -> list[str]:
     return encontradas
 
 
+def menciona(texto: str, cifra: float) -> bool:
+    """Dice si un texto trae esa cifra, exacta, redondeada o en letras."""
+    escritas = [valor for escrita in NUMERO.findall(texto) for valor in _valores(escrita)]
+    return cifra in _leer(texto) or any(round(cifra, d) == valor for valor, d in escritas)
+
+
 def datos_supuestos(datos: dict, dicho: Iterable[str]) -> list[str]:
     """Devuelve los datos de un préstamo que el modelo puso sin que la persona los haya dado."""
     conocidas = {valor for texto in dicho for valor in _leer(texto)}

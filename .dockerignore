@@ -1,0 +1,9 @@
+# Solo entra lo que se nombra aquí. Así el .env con la clave nunca termina dentro de la imagen.
+*
+!pyproject.toml
+!uv.lock
+!.python-version
+!README.md
+!src
+!corpus/articulos.jsonl
+**/__pycache__

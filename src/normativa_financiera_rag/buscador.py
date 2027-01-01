@@ -2,7 +2,8 @@
 
 Junta dos búsquedas. BM25 compara palabras y acierta con términos exactos, como "membresía".
 Los embeddings comparan significado y aciertan cuando la persona lo dice con otras palabras.
-RRF une las dos listas mirando solo el puesto de cada resultado.
+RRF une las dos listas mirando solo el puesto de cada resultado. El significado pesa más: las
+preguntas de evaluacion/ mostraron que, con el mismo peso, las palabras lo estorbaban.
 """
 
 import re
@@ -20,7 +21,8 @@ from normativa_financiera_rag.corpus import Articulo
 LARGO_TROZO = 1200  # caracteres por trozo al buscar
 LARGO_LECTURA = 4500  # caracteres por artículo que lee el modelo
 CANDIDATOS = 40
-K_RRF = 60
+K_RRF = 10
+PESO_PALABRAS = 0.3  # el significado pesa 1
 
 VACIAS = set(
     "a al algo ante como con cual cuando de del desde donde e el ella ellos en entre era es esa "
@@ -157,14 +159,14 @@ class Buscador:
         self, consulta: str, cuantos: int = 6, vector: np.ndarray | None = None
     ) -> list[Resultado]:
         """Devuelve los artículos más cercanos a la consulta, del mejor al menos bueno."""
-        listas = [_mejores(self.bm25.puntajes(self._terminos(consulta)))]
+        listas = [(PESO_PALABRAS, _mejores(self.bm25.puntajes(self._terminos(consulta))))]
         if vector is not None and self.vectores is not None:
-            listas.append(_mejores(self.vectores @ vector))
+            listas.append((1, _mejores(self.vectores @ vector)))
 
         puntos: dict[int, float] = defaultdict(float)
-        for lista in listas:
+        for peso, lista in listas:
             for puesto, trozo in enumerate(lista, start=1):
-                puntos[trozo] += 1 / (K_RRF + puesto)
+                puntos[trozo] += peso / (K_RRF + puesto)
 
         por_articulo: dict[int, list[int]] = defaultdict(list)
         for trozo in sorted(puntos, key=puntos.get, reverse=True):

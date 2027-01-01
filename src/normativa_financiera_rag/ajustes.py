@@ -26,6 +26,12 @@ class Ajustes(BaseSettings):
 
     articulos_por_busqueda: int = 6
     segundos_de_espera: float = 120
+
+    # Límites de la página. Pasado el límite del día, sigue como buscador de artículos.
+    preguntas_por_minuto: int = 10  # por persona
+    preguntas_por_dia: int = 300  # entre todos
+    proxies: int = 0  # cuántos servidores propios hay entre internet y la aplicación
+
     corpus: Path = RAIZ / "corpus" / "articulos.jsonl"
     datos: Path = RAIZ / "data"
 

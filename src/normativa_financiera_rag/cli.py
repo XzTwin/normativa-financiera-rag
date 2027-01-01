@@ -1,4 +1,4 @@
-"""Comandos: rag servir, rag preguntar, rag indexar y rag corpus."""
+"""Comandos: rag servir, preguntar, evaluar, indexar y corpus."""
 
 import argparse
 import logging
@@ -7,18 +7,20 @@ import webbrowser
 from collections import Counter
 
 from openai import OpenAIError
+from pydantic import SecretStr
 
-from normativa_financiera_rag import corpus
+from normativa_financiera_rag import corpus, evaluacion
 from normativa_financiera_rag.agente import Agente, _explicar
-from normativa_financiera_rag.ajustes import Ajustes
+from normativa_financiera_rag.ajustes import RAIZ, Ajustes
 
 
 def servir(argumentos: argparse.Namespace) -> None:
     """Abre la página en el navegador."""
     import uvicorn
 
-    from normativa_financiera_rag.api import crear_app
+    from normativa_financiera_rag.api import crear_app, uso
 
+    uso.setLevel(logging.INFO)
     agente = _preparar()
     direccion = f"http://localhost:{argumentos.puerto}"
     print(f"\nListo: {direccion}\nPara apagarlo, presiona Ctrl+C.\n")
@@ -44,6 +46,32 @@ def indexar(_: argparse.Namespace) -> None:
     """Calcula los vectores que falten para buscar por significado."""
     agente = _preparar()
     print("Listo." if agente.busca_por_significado else "No se pudo. Mira el aviso de arriba.")
+
+
+def evaluar(argumentos: argparse.Namespace) -> None:
+    """Mide la búsqueda con las preguntas de evaluacion/. Con --respuestas, también al modelo."""
+    casos = evaluacion.cargar_casos(RAIZ / "evaluacion" / "preguntas.toml")
+    normas = [caso for caso in casos if caso.tipo == "norma"]
+    ajustes = Ajustes()
+    agente = Agente(ajustes)
+    por_palabras = Agente(ajustes.model_copy(update={"api_key": SecretStr("")}))
+    medidas = {"Por palabras": evaluacion.medir_busqueda(normas, por_palabras.encontrar)}
+    if agente.busca_por_significado:
+        nombre = "Por palabras y significado"
+        medidas[nombre] = evaluacion.medir_busqueda(normas, agente.encontrar)
+    print(evaluacion.tabla_de_busqueda(normas, medidas))
+
+    if not argumentos.respuestas:
+        return
+    if not agente.modelo:
+        print("\nPara medir las respuestas hace falta RAG_API_KEY en el archivo .env.")
+        return
+    elegidos = casos[:: max(1, len(casos) // argumentos.cuantas)] if argumentos.cuantas else casos
+    print(f"\nAhora {len(elegidos)} preguntas al modelo {ajustes.modelo_chat}:\n")
+    revisiones = evaluacion.medir_respuestas(elegidos, agente, argumentos.juez, print)
+    archivo = RAIZ / "evaluacion" / "resultados" / f"{ajustes.modelo_chat.replace('/', '-')}.json"
+    evaluacion.guardar(revisiones, ajustes.modelo_chat, archivo)
+    print(f"\n{evaluacion.tabla_de_respuestas(revisiones)}\n\nEl detalle está en {archivo}")
 
 
 def armar_corpus(_: argparse.Namespace) -> None:
@@ -83,6 +111,12 @@ def main() -> None:
     comando = comandos.add_parser("preguntar", help=preguntar.__doc__)
     comando.add_argument("pregunta", nargs="+")
     comando.set_defaults(accion=preguntar)
+
+    comando = comandos.add_parser("evaluar", help=evaluar.__doc__)
+    comando.add_argument("--respuestas", action="store_true", help="pregunta también al modelo")
+    comando.add_argument("--juez", action="store_true", help="otro modelo revisa cada respuesta")
+    comando.add_argument("--cuantas", type=int, help="solo una muestra de este tamaño")
+    comando.set_defaults(accion=evaluar)
 
     comandos.add_parser("indexar", help=indexar.__doc__).set_defaults(accion=indexar)
     comandos.add_parser("corpus", help=armar_corpus.__doc__).set_defaults(accion=armar_corpus)
