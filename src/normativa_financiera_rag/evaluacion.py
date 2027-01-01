@@ -11,7 +11,7 @@ import time
 import tomllib
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterator, Sequence
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from statistics import median
 
@@ -213,9 +213,10 @@ def tabla_de_respuestas(revisiones: Sequence[Revision]) -> str:
         filas.append(f"| {tipo} | {bien} de {len(suyas)} ({bien / len(suyas):.0%}) | {juez} |")
     segundos = sorted(r.respuesta.segundos for r in revisiones)
     lento = segundos[min(len(segundos) - 1, int(len(segundos) * 0.95))]
-    tokens = sum(r.respuesta.tokens for r in revisiones) / len(revisiones)
+    leidos = sum(r.respuesta.tokens.entrada for r in revisiones) / len(revisiones)
+    escritos = sum(r.respuesta.tokens.salida for r in revisiones) / len(revisiones)
     filas += ["", f"Tiempo por respuesta: {median(segundos):.1f} s la mitad, {lento:.1f} s el 95%."]
-    filas.append(f"Tokens por respuesta: {tokens:,.0f} en promedio.")
+    filas.append(f"Tokens por respuesta: lee {leidos:,.0f} y escribe {escritos:,.0f} en promedio.")
     return "\n".join(filas)
 
 
@@ -232,7 +233,7 @@ def guardar(revisiones: Sequence[Revision], modelo: str, archivo: Path) -> None:
             "respuesta": r.respuesta.texto,
             "citas": [f.id for f in r.respuesta.fuentes],
             "calculos": r.respuesta.calculos,
-            "tokens": r.respuesta.tokens,
+            "tokens": asdict(r.respuesta.tokens),
             "segundos": r.respuesta.segundos,
         }
         for r in revisiones

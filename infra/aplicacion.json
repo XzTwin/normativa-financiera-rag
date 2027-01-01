@@ -1,0 +1,9 @@
+{
+  "RAG_IDENTIDAD_AZURE": "true",
+  "RAG_MODELO_CHAT": "chat",
+  "RAG_MODELO_EMBEDDINGS": "embeddings",
+  "RAG_PLANTILLA_CONSULTA": "{texto}",
+  "RAG_PLANTILLA_DOCUMENTO": "{titulo}. {texto}",
+  "RAG_PREGUNTAS_POR_DIA": "100",
+  "RAG_PROXIES": "1"
+}

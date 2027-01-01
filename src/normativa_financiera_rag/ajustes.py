@@ -15,6 +15,7 @@ class Ajustes(BaseSettings):
 
     # Cualquier servicio compatible con la API de OpenAI: Gemini, Azure OpenAI o un modelo local.
     api_key: SecretStr = SecretStr("")
+    identidad_azure: bool = False  # en Azure la aplicación entra con su identidad, sin clave
     base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
     modelo_chat: str = "gemini-3.5-flash-lite"
     modelo_embeddings: str = "gemini-embedding-2"
@@ -25,6 +26,7 @@ class Ajustes(BaseSettings):
     plantilla_documento: str = "title: {titulo} | text: {texto}"
 
     articulos_por_busqueda: int = 6
+    ai_search: str = ""  # dirección de Azure AI Search, para compararla en rag evaluar
     segundos_de_espera: float = 120
 
     # Límites de la página. Pasado el límite del día, sigue como buscador de artículos.
@@ -38,4 +40,4 @@ class Ajustes(BaseSettings):
 
     @property
     def tiene_modelo(self) -> bool:
-        return bool(self.api_key.get_secret_value().strip())
+        return self.identidad_azure or bool(self.api_key.get_secret_value().strip())

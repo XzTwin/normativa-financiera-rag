@@ -9,7 +9,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
-from openai import OpenAI, RateLimitError, omit
+from openai import OpenAI, OpenAIError, RateLimitError, omit
 
 from normativa_financiera_rag.ajustes import Ajustes
 from normativa_financiera_rag.buscador import Trozo, huella
@@ -23,7 +23,11 @@ INTENTOS = 6
 class Modelo:
     def __init__(self, ajustes: Ajustes):
         self.ajustes = ajustes
-        clave = ajustes.api_key.get_secret_value().strip()
+        clave = (
+            _pase_de_azure()
+            if ajustes.identidad_azure
+            else ajustes.api_key.get_secret_value().strip()
+        )
         self.cliente = OpenAI(
             api_key=clave,
             base_url=ajustes.base_url,
@@ -106,6 +110,23 @@ class Modelo:
     def _archivo(self) -> Path:
         nombre = self.ajustes.modelo_embeddings.replace("/", "-").replace(":", "-")
         return self.ajustes.datos / f"vectores-{nombre}.npz"
+
+
+def _pase_de_azure() -> Callable[[], str]:
+    """Pide a Azure un pase que dura una hora y lo renueva solo. Así no hay una clave que robar."""
+    from azure.core.exceptions import AzureError
+    from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+
+    pedir = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+
+    def pase() -> str:
+        try:
+            return pedir()
+        except AzureError as error:
+            # Como cualquier otra falla del modelo: la página sigue, mostrando solo los artículos.
+            raise OpenAIError("Azure no reconoció a la aplicación.") from error
+
+    return pase
 
 
 def _leer(archivo: Path) -> dict[str, np.ndarray]:

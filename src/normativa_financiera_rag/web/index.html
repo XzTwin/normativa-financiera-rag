@@ -106,6 +106,18 @@
   .respuesta li { margin-bottom: .35rem; }
   .aviso { padding: .6rem .8rem; background: var(--lapicero-claro); border-radius: 6px; }
   .detalle { color: var(--suave); font-size: .8125rem; }
+  .opinion { color: var(--suave); font-size: .925rem; }
+  .opinion button {
+    margin-left: .5rem;
+    padding: .2rem .8rem;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    background: var(--papel);
+    color: var(--lapicero);
+    font: inherit;
+    cursor: pointer;
+  }
+  .opinion button:hover { background: var(--lapicero-claro); }
   .espera { color: var(--suave); }
   .espera::after { content: "..."; display: inline-block; overflow: hidden; vertical-align: bottom; animation: puntos 1.4s steps(4) infinite; }
   @keyframes puntos { from { width: 0; } to { width: 1.3em; } }
@@ -232,7 +244,7 @@
         <textarea id="pregunta" rows="1" maxlength="1000" placeholder="Escribe tu pregunta" required></textarea>
         <button>Preguntar</button>
       </div>
-      <small>Es información general, no asesoría legal ni financiera. No escribas tu DNI, tus claves ni tu número de tarjeta. Tus preguntas no se guardan aquí.</small>
+      <small>Es información general, no asesoría legal ni financiera. No escribas tu DNI, tus claves ni tu número de tarjeta. Tus preguntas las lee un modelo de IA para responderte y no se guardan aquí.</small>
     </form>
     <h2>Preguntas para empezar</h2>
     <ul id="ejemplos">
@@ -326,10 +338,11 @@ function mostrar(cuerpo, datos) {
   if (datos.modo === "respuesta" && !datos.fuentes.length && datos.calculos.length === 0) {
     respuesta.append(crear("p", { className: "detalle", textContent: "Esta respuesta no cita ninguna norma." }));
   }
-  if (datos.tokens) {
-    respuesta.append(crear("p", {
+  const tokens = datos.tokens.entrada + datos.tokens.salida;
+  if (tokens) {
+    respuesta.append(opinion(datos), crear("p", {
       className: "detalle",
-      textContent: `${datos.segundos.toFixed(1)} segundos, ${datos.tokens.toLocaleString("es-PE")} tokens`,
+      textContent: `${datos.segundos.toFixed(1)} segundos, ${tokens.toLocaleString("es-PE")} tokens`,
     }));
   }
   cuerpo.replaceChildren(respuesta);
@@ -338,6 +351,24 @@ function mostrar(cuerpo, datos) {
     cuerpo.classList.add("con-fuentes");
     cuerpo.append(fuentes);
   }
+}
+
+// Solo manda si sirvió o no y qué artículos citaba, nunca la pregunta.
+function opinion(datos) {
+  const linea = crear("p", { className: "opinion" }, "¿Te sirvió esta respuesta?");
+  for (const [texto, sirvio] of [["Sí", true], ["No", false]]) {
+    const opcion = crear("button", { type: "button", textContent: texto });
+    opcion.addEventListener("click", () => {
+      fetch("/api/opinion", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sirvio, citas: datos.fuentes.map((f) => f.id) }),
+      }).catch(() => {});
+      linea.replaceChildren("Gracias, queda anotado.");
+    });
+    linea.append(opcion);
+  }
+  return linea;
 }
 
 // El modelo escribe con un Markdown mínimo: párrafos, listas, **negritas** y citas [1].

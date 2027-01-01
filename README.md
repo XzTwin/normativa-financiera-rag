@@ -83,4 +83,4 @@ Por ahora solo conoce las normas. Todavía no incluye los documentos de cada ban
 
 ## En qué va
 
-Ya funciona en una computadora, con los pasos de arriba. Lo siguiente es medir las respuestas completas con el modelo de Google y publicarlo en Azure, para que lo pueda usar cualquiera.
+Ya funciona en una computadora, con los pasos de arriba. Lo siguiente es publicarlo en Azure, para que lo pueda usar cualquiera, y medir ahí las respuestas completas. Lo que hace falta ya está escrito en `infra/`, pero todavía no lo he probado en una cuenta de verdad.

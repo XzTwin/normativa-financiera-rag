@@ -7,4 +7,5 @@
 !src
 !corpus/articulos.jsonl
 !corpus/ejemplos.jsonl
+!data/vectores-*.npz
 **/__pycache__

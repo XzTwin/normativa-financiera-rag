@@ -25,6 +25,11 @@ CUPO_DEL_DIA = (
 uso = logging.getLogger(f"{__name__}.uso")
 
 
+class Opinion(BaseModel):
+    sirvio: bool
+    citas: Annotated[list[str], Field(max_length=30)] = []
+
+
 class TurnoAnterior(BaseModel):
     pregunta: Annotated[str, StringConstraints(max_length=1000)]
     respuesta: Annotated[str, StringConstraints(max_length=6000)]
@@ -41,6 +46,8 @@ def crear_app(agente: Agente | None = None) -> FastAPI:
     agente = agente or Agente()
     ajustes = agente.ajustes
     por_persona = Limite(ajustes.preguntas_por_minuto, segundos=60)
+    opiniones = Limite(ajustes.preguntas_por_minuto, segundos=60)
+    ids = {articulo.id for articulo in agente.articulos}
     por_dia = Limite(ajustes.preguntas_por_dia, segundos=24 * 60 * 60)
     politica = _politica(PAGINA.read_text(encoding="utf-8"))
 
@@ -72,6 +79,12 @@ def crear_app(agente: Agente | None = None) -> FastAPI:
         _registrar(respuesta)
         return asdict(respuesta)
 
+    @app.post("/api/opinion", status_code=204)
+    def opinar(datos: Opinion, request: Request) -> None:
+        if opiniones.permitir(_quien(request, ajustes.proxies)):
+            citas = [cita for cita in datos.citas if cita in ids]
+            uso.info(json.dumps({"tipo": "opinion", "sirvio": datos.sirvio, "citas": citas}))
+
     return app
 
 
@@ -90,9 +103,11 @@ def _quien(request: Request, proxies: int) -> str:
 def _registrar(respuesta: Respuesta) -> None:
     """Deja una línea por pregunta para medir el uso. No incluye lo que se preguntó."""
     datos = {
+        "tipo": "pregunta",
         "modo": respuesta.modo,
         "segundos": respuesta.segundos,
-        "tokens": respuesta.tokens,
+        "tokens_entrada": respuesta.tokens.entrada,
+        "tokens_salida": respuesta.tokens.salida,
         "citas": [fuente.id for fuente in respuesta.fuentes],
         "calculos": len(respuesta.calculos),
         "datos_ocultos": len(respuesta.ocultos),

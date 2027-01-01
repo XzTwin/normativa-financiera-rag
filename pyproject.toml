@@ -19,6 +19,13 @@ dependencies = [
 [project.scripts]
 rag = "normativa_financiera_rag.cli:main"
 
+[project.optional-dependencies]
+azure = [
+    "azure-identity>=1.27.1",
+    "azure-monitor-opentelemetry>=1.8.13",
+    "azure-search-documents>=12.1.0",
+]
+
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"

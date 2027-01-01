@@ -84,7 +84,18 @@ def test_el_registro_mide_el_uso_sin_guardar_la_pregunta(cliente, caplog):
     caplog.set_level(logging.INFO, logger=uso.name)
     preguntar(cliente, "plazo del reclamo, mi DNI es 12345678")
     linea = json.loads(next(r.message for r in caplog.records if r.name == uso.name))
-    assert linea["modo"] == "busqueda"
+    assert (linea["tipo"], linea["modo"]) == ("pregunta", "busqueda")
     assert linea["citas"] == ["reclamo"]
     assert linea["datos_ocultos"] == 1
     assert "plazo" not in caplog.text and "12345678" not in caplog.text
+
+
+def test_anota_si_la_respuesta_sirvio(ajustes, caplog):
+    ajustes.preguntas_por_minuto = 1
+    caplog.set_level(logging.INFO, logger=uso.name)
+    cliente = TestClient(crear_app(Agente(ajustes)))
+    opinion = {"sirvio": False, "citas": ["reclamo", "algo que no existe"]}
+    assert [cliente.post("/api/opinion", json=opinion).status_code for _ in range(2)] == [204] * 2
+    # La segunda llegó demasiado rápido, así que no cuenta.
+    (linea,) = [json.loads(r.message) for r in caplog.records if r.name == uso.name]
+    assert linea == {"tipo": "opinion", "sirvio": False, "citas": ["reclamo"]}

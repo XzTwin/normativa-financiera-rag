@@ -6,11 +6,11 @@ WORKDIR /app
 
 # Las dependencias cambian poco. En una capa aparte, Docker no las baja en cada cambio del código.
 COPY pyproject.toml uv.lock .python-version ./
-RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-install-project
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --extra azure --no-install-project
 
 COPY README.md ./
 COPY src src
-RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --extra azure
 
 # Segunda etapa: solo lo necesario para correr, con un usuario sin permisos de administrador.
 FROM python:3.12-slim-trixie
@@ -19,6 +19,8 @@ WORKDIR /app
 COPY --from=instalacion /app/.venv .venv
 COPY src src
 COPY corpus corpus
+# Si los vectores ya están calculados viajan en la imagen, y así arranca más rápido.
+COPY --chown=rag data* data/
 USER rag
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1
 EXPOSE 8000

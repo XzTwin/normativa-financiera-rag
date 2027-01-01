@@ -35,6 +35,7 @@ from normativa_financiera_rag.proteccion import explicar_ocultos, limpiar
 registro = logging.getLogger(__name__)
 
 SIN_RESPUESTA = "No encontré eso en mis documentos."
+TEMAS = "Puedo ayudarte con tus derechos sobre tarjetas, préstamos, cuentas y reclamos."
 LIMITE_DE_USO = "Se llegó al límite de uso del servicio de IA. Espera un minuto y vuelve a probar."
 VUELTAS = 5
 TURNOS_DE_MEMORIA = 4
@@ -177,6 +178,19 @@ class Fuente:
 
 
 @dataclass
+class Consumo:
+    """Cuántos tokens leyó y escribió el modelo. Los que escribe cuestan varias veces más."""
+
+    entrada: int = 0
+    salida: int = 0
+
+    def sumar(self, completa) -> None:
+        if completa.usage:
+            self.entrada += completa.usage.prompt_tokens
+            self.salida += completa.usage.completion_tokens
+
+
+@dataclass
 class Respuesta:
     texto: str
     modo: str  # "respuesta", "sin_respuesta" o "busqueda"
@@ -184,7 +198,7 @@ class Respuesta:
     calculos: list[dict] = field(default_factory=list)
     aviso: str = ""
     ocultos: list[str] = field(default_factory=list)  # qué datos personales traía la pregunta
-    tokens: int = 0
+    tokens: Consumo = field(default_factory=Consumo)
     segundos: float = 0.0
 
 
@@ -278,7 +292,11 @@ class Agente:
                 respuesta = self._conversar(pregunta, historial, documentos, lectura)
             except OpenAIError as error:
                 registro.warning("El modelo falló: %s", error)
-                respuesta = _solo_busqueda(lectura, _explicar(error))
+                if getattr(error, "code", None) == "content_filter":
+                    # Azure revisa cada pregunta y rechaza las que intentan romper las reglas.
+                    respuesta = Respuesta(f"{SIN_RESPUESTA} {TEMAS}", "sin_respuesta")
+                else:
+                    respuesta = _solo_busqueda(lectura, _explicar(error))
         if ocultos:
             respuesta.ocultos = ocultos
             respuesta.aviso = f"{explicar_ocultos(ocultos)} {respuesta.aviso}".strip()
@@ -290,7 +308,8 @@ class Agente:
     ) -> Respuesta:
         dicho = [pregunta, *(f"{t.pregunta}\n{t.respuesta}" for t in historial)]
         calculos: list[dict] = []
-        tokens = self._calcular_antes(pregunta, historial, lectura, calculos, dicho)
+        consumo = Consumo()
+        self._calcular_antes(pregunta, historial, lectura, calculos, dicho, consumo)
 
         mensajes: list[dict] = [{"role": "system", "content": INSTRUCCIONES}]
         for turno in historial:
@@ -305,7 +324,7 @@ class Agente:
         for quedan in reversed(range(VUELTAS)):
             # En la última vuelta ya no hay herramientas: tiene que responder con lo que leyó.
             completa = self.modelo.conversar(mensajes, HERRAMIENTAS if quedan else [])
-            tokens += completa.usage.total_tokens if completa.usage else 0
+            consumo.sumar(completa)
             mensaje = completa.choices[0].message
             # Se devuelve tal como llegó: Gemini firma sus llamadas y rechaza las modificadas.
             mensajes.append(mensaje.model_dump(exclude_none=True))
@@ -320,14 +339,14 @@ class Agente:
                 break
             if corregido or not quedan:
                 respuesta = _solo_busqueda(lectura, aviso)
-                respuesta.calculos, respuesta.tokens = calculos, tokens
+                respuesta.calculos, respuesta.tokens = calculos, consumo
                 return respuesta
             corregido = True
             mensajes.append({"role": "user", "content": correccion})
 
         texto, fuentes = _numerar_citas(mensaje.content or "", lectura)
         modo = "respuesta" if texto and not texto.startswith(SIN_RESPUESTA) else "sin_respuesta"
-        return Respuesta(texto or SIN_RESPUESTA, modo, fuentes, calculos, tokens=tokens)
+        return Respuesta(texto or SIN_RESPUESTA, modo, fuentes, calculos, tokens=consumo)
 
     def _calcular_antes(
         self,
@@ -336,19 +355,20 @@ class Agente:
         lectura: Lectura,
         calculos: list[dict],
         dicho: list[str],
-    ) -> int:
-        """Hace la cuenta si la pregunta trae los números de un préstamo. Devuelve los tokens."""
+        consumo: Consumo,
+    ) -> None:
+        """Hace la cuenta si la pregunta trae los números de un préstamo."""
         previas = "\n".join(t.pregunta for t in historial)
         if not trae_un_prestamo(pregunta, previas):
-            return 0
+            return
         mensajes = [
             {"role": "system", "content": INSTRUCCIONES_CUENTA},
             {"role": "user", "content": f"{previas}\n{pregunta}".strip()},
         ]
         completa = self.modelo.conversar(mensajes, [CALCULADORA])
+        consumo.sumar(completa)
         for llamada in completa.choices[0].message.tool_calls or []:
             self._usar(llamada.function, lectura, calculos, dicho)
-        return completa.usage.total_tokens if completa.usage else 0
 
     def _usar(self, funcion, lectura: Lectura, calculos: list[dict], dicho: list[str]) -> str:
         """Ejecuta la herramienta que pidió el modelo. Los errores también se le devuelven."""

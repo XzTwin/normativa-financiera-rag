@@ -183,6 +183,17 @@ class Buscador:
         self, consulta: str, cuantos: int = 6, vector: np.ndarray | None = None
     ) -> list[Resultado]:
         """Devuelve los artículos más cercanos a la consulta, del mejor al menos bueno."""
+        puntos = self.puntuar(consulta, vector)
+        por_articulo: dict[int, list[int]] = defaultdict(list)
+        for trozo in sorted(puntos, key=puntos.get, reverse=True):
+            por_articulo[self.trozos[trozo].articulo].append(trozo)
+        return [
+            Resultado(self.articulos[i], self._para_leer(trozos), puntos[trozos[0]])
+            for i, trozos in list(por_articulo.items())[:cuantos]
+        ]
+
+    def puntuar(self, consulta: str, vector: np.ndarray | None) -> dict[int, float]:
+        """Junta las dos búsquedas en un puntaje por trozo."""
         listas = [(PESO_PALABRAS, _mejores(self.bm25.puntajes(self._terminos(consulta))))]
         if vector is not None and self.vectores is not None:
             listas.append((1, _mejores(self.vectores @ vector)))
@@ -191,14 +202,7 @@ class Buscador:
         for peso, lista in listas:
             for puesto, trozo in enumerate(lista, start=1):
                 puntos[trozo] += peso / (K_RRF + puesto)
-
-        por_articulo: dict[int, list[int]] = defaultdict(list)
-        for trozo in sorted(puntos, key=puntos.get, reverse=True):
-            por_articulo[self.trozos[trozo].articulo].append(trozo)
-        return [
-            Resultado(self.articulos[i], self._para_leer(trozos), puntos[trozos[0]])
-            for i, trozos in list(por_articulo.items())[:cuantos]
-        ]
+        return puntos
 
     def _para_leer(self, encontrados: list[int]) -> str:
         """Arma el texto que leerá el modelo: el artículo entero o, si es largo, lo mejor."""
